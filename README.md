@@ -109,3 +109,10 @@ Phase 3 is a product capability specification. Approved direction, planned/targe
 The [Intelligence Architecture](intelligence-architecture.html) defines RevenueFlow Intelligence (RFI) and RFIOS: workspace-aware cognition, context assembly, knowledge/evidence/memory, advanced reasoning, independent research, account brains, collective-intelligence safeguards, bounded agents, action risk tiers, RIC metering and workspace spending controls, multi-provider routing, AI evaluation, privacy/security and operational lifecycle.
 
 RFIOS is an umbrella architecture, not an additional level in the canonical 27-level programme. This is a target architecture and product specification—not proof that production models, memory services, provider routes, agent fleets or autonomous execution are implemented. Consequential actions require transaction-specific human approval; agents cannot expand their own authority or change their safety controls.
+
+
+## Phase 5 — Enterprise Security, Governance, Infrastructure & Global Scale
+
+The [Enterprise Trust & Assurance Architecture](enterprise-trust.html) defines RevenueFlow's trust boundaries and control planes, tenant isolation, identity and privileged access, audit/event integrity, privacy and data lifecycle, application/API security, AI and agent safeguards, software supply-chain assurance, environment and deployment governance, backup and disaster recovery, observability and service objectives, incident response, enterprise governance and evidence-led readiness gates.
+
+Phase 5 is a target security and operational assurance specification. It does not claim that the controls are implemented, independently verified, certified or staffed; no cloud provider, data residency, RPO, RTO, SLA or certification is asserted without evidence.
