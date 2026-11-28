@@ -2,7 +2,7 @@
 **Date:** 28 November 2026  
 **Design foundation:** [Visual Design System](VISUAL-DESIGN-SYSTEM.md)  
 **Scope:** Shared application shell and reusable interface components  
-**Status:** Source validation and Chromium browser acceptance passed; desktop and mobile screenshots reviewed. Awaiting merge and deployment verification.
+**Status:** Merged into `main` and deployed to GitHub Pages on 28 November 2026. Source validation and pre-merge Chromium browser acceptance passed; desktop and mobile screenshots reviewed.
 
 ## Objective
 
@@ -73,7 +73,7 @@ Apply the Phase 1 white-first, colour-rich, navy-anchored system to the shared i
 
 The first Chromium screenshot set showed that the shared desktop shell looked consistent but the mobile main column was constrained by a later desktop grid declaration. The Phase 2 layer has now explicitly reset the application grid to a single column below the mobile breakpoint and ensured the main content spans the viewport. The same review also identified dark/gold notification and assistant quick-launch treatments that did not align with the new action palette; these were brought into the light neutral/blue system.
 
-The corrected candidate passed GitHub source validation and Chromium browser smoke/screenshot capture (run 46148131049 and run 46148131058). The final desktop dashboard and 390px mobile dashboard screenshots were inspected; the mobile main content now spans the viewport and the quick controls use the white/blue brand palette.
+The corrected candidate passed GitHub source validation and Chromium browser smoke/screenshot capture (run 46148131049 and run 46148131058). The final desktop dashboard and 390px mobile dashboard screenshots were inspected; the mobile main content now spans the viewport and the quick controls use the white/blue brand palette. The Phase 2 merge commit is `4b193adbee2884e6c45bdee9d508696a09fe4692`; the GitHub Pages deployment workflow completed successfully in run 46148264381. A redundant post-merge browser smoke run was still in progress when this record was updated.
 
 ## Change summary
 
