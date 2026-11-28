@@ -48,7 +48,7 @@ jobs:
           const absent = required.filter(x => !html.includes(x));
           if (absent.length) throw new Error('Missing approved reference requirements: ' + absent.join(', '));
           if (html.includes('id="roleSelect"') || html.includes('class="persona-wrap"')) throw new Error('Self-service role selection must not exist in the dashboard or profile.');
-          if (!html.includes('aria-label="Signed-in user and assigned workspace role"')) throw new Error('Read-only assigned role must be visible in the signed-in profile.');
+          if (!html.includes('Assigned workspace role') || !html.includes("<small>Assigned workspace role</small>")) throw new Error('Read-only assigned role must be visible in the signed-in profile details.');
           if (!html.includes('data-report-visual="grouped-bars"')) throw new Error('Categorical Won/Lost comparison must use grouped bars.');
           if (html.includes("function cfo(){if(")) throw new Error('CFO reference preview must remain fully accessible');
           if (html.includes("['Sales Intelligence','Customer Intelligence','Process Intelligence','")) throw new Error('Unexpected fourth Leak Radar primary tab');
