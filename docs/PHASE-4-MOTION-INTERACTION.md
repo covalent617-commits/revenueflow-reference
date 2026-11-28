@@ -1,6 +1,6 @@
 # Phase 4 — Motion and Interaction Experience
 
-**Status:** Implemented, browser-verified and merged into `main`; Pages deployment verification is the final publication gate.
+**Status:** Implemented, browser-verified, merged into `main` and published through the successful GitHub Pages deployment for commit `ab2d02388cd0472faf1f8f6e08963544c36c0e05`.
 
 ## Motion identity
 
