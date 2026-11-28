@@ -47,7 +47,7 @@ Competitor Intelligence and Lead Intelligence are specialised Sales Intelligence
 
 **Approved visual direction (28 November 2026): white-first, colour-rich, navy-anchored.** White and near-white are the default workspace canvas and surfaces; deep navy is the supporting brand anchor rather than the dominant application background. Charcoal and neutrals establish hierarchy, while a disciplined accent palette communicates action, status, intelligence and chart series. Dark appearance remains an optional requirement and must be implemented as a complete, tested theme before a toggle is exposed.
 
-The canonical colour, typography, spacing, surface, shape, elevation, motion, accessibility and dark-appearance rules are documented in the [RevenueFlow Visual Design System](docs/VISUAL-DESIGN-SYSTEM.md). The design tokens are established in `index.html`; legacy components will adopt them systematically through the five-phase visual transformation.
+The canonical colour, typography, spacing, surface, shape, elevation, motion, accessibility and dark-appearance rules are documented in the [RevenueFlow Visual Design System](docs/VISUAL-DESIGN-SYSTEM.md). The Phase 1 token foundation is established in `index.html`. The Phase 2 shared-interface transformation is documented in [Phase 2 — Core Interface & Component Transformation](docs/PHASE-2-CORE-INTERFACE.md); specialist product experiences follow in Phase 3.
 
 Leak Radar restores its circular risk-distribution visual. It represents active case counts by severity (critical, high and medium), not a composite score. The three primary tabs remain exactly Sales Intelligence, Customer Intelligence and Process Intelligence.
 
@@ -85,6 +85,7 @@ The reference distinguishes the complete product vision from production implemen
 
 ## Documentation
 
+- [Phase 2 — Core Interface & Component Transformation](docs/PHASE-2-CORE-INTERFACE.md)
 - [RevenueFlow Visual Design System](docs/VISUAL-DESIGN-SYSTEM.md)
 - [Master V2.0 reference blueprint](docs/V2.0-REFERENCE-BLUEPRINT.md)
 - [Reference refinement report](docs/REFERENCE-REFINEMENT-REPORT.md)
