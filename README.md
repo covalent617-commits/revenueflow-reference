@@ -103,3 +103,9 @@ The [Master Product Blueprint](master-blueprint.html) remains the Phase 1 overvi
 The [Enterprise Capabilities catalogue](enterprise-capabilities.html) translates the broad B2B product direction into customer-operational domains: CRM, sales execution, CPQ/contracts, customer success, marketing, customer finance, project/service delivery, Leak Radar and analytics, document intelligence, work coordination, integrations and executive operations. It defines cross-domain journeys, canonical record ownership, role and permission dimensions, communications, migration stages, native mobile/offline boundaries, integration contracts, outcome metrics and readiness safeguards.
 
 Phase 3 is a product capability specification. Approved direction, planned/target scope, reference-site demonstrations, implementation and production verification are distinct statuses. The catalogue does not claim that every capability, provider connector, native app or workflow is currently implemented or available.
+
+## Phase 4 — RevenueFlow Intelligence & Autonomous Operations
+
+The [Intelligence Architecture](intelligence-architecture.html) defines RevenueFlow Intelligence (RFI) and RFIOS: workspace-aware cognition, context assembly, knowledge/evidence/memory, advanced reasoning, independent research, account brains, collective-intelligence safeguards, bounded agents, action risk tiers, RIC metering and workspace spending controls, multi-provider routing, AI evaluation, privacy/security and operational lifecycle.
+
+RFIOS is an umbrella architecture, not an additional level in the canonical 27-level programme. This is a target architecture and product specification—not proof that production models, memory services, provider routes, agent fleets or autonomous execution are implemented. Consequential actions require transaction-specific human approval; agents cannot expand their own authority or change their safety controls.
