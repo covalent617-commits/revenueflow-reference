@@ -1,6 +1,6 @@
 # Phase 5 — Global Refinement and Quality Assurance
 
-**Status:** Quality-gate implementation added; execution and remediation are in progress. Phase completion requires passing CI, review of browser evidence and verified publication.
+**Status:** Quality-gate implementation merged; PR-triggered browser execution and evidence review are the active completion gates.
 
 ## Scope
 
