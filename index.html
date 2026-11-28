@@ -716,6 +716,119 @@ tbody tr:hover td{background:#f8fafc!important}
 @media(prefers-reduced-motion:reduce){.rf-compass-ring,.rf-compass-orbit,.rf-compass-needle,.rf-top-brain .rf-brain-glyph,.rf-top-brain:before,.rf-top-brain:after,.rf-motion-enter{animation:none!important}.rf-motion-feedback,.rf-top-brain,.rf-compass-loader{transition:none!important}.rf-compass-loader{display:none!important}}
 @media(max-width:760px){.rf-top-brain{width:31px;height:31px}.rf-top-brain .rf-brain-glyph{font-size:16px}}
 
+
+/* Perfection pass 01 — stronger colour hierarchy, typography and responsive polish */
+:root{
+ --rf-text-md:14px;
+ --rf-workspace-accent:#c83d4a;
+ --rf-workspace-accent-soft:#fff0f1;
+ --rf-workspace-accent-border:#f1c5ca;
+}
+body{font-size:14px!important;line-height:1.55!important}
+.content{padding:28px clamp(16px,2.2vw,32px) 68px!important}
+.heading{padding:16px 18px!important;border:1px solid #f0d1d4!important;border-left:5px solid #c83d4a!important;border-radius:13px!important;background:linear-gradient(110deg,#fff0f1 0%,#fff 62%,#fff7f7 100%)!important;box-shadow:0 5px 18px #8f26300b!important}
+.heading h1{font-size:30px!important}
+.heading .eyebrow{color:#b42332!important}
+.sub{font-size:13px!important}
+.card{border-radius:13px!important;box-shadow:0 7px 22px #1720330c!important}
+.card h2,.cardhead h2{font-size:14px!important}
+.klabel,.kdelta,.tiny,.formgrid label{font-size:11px!important}
+.kvalue{font-size:27px!important}
+.navbtn{font-size:12px!important;min-height:38px!important}
+.navlabel{font-size:10px!important}
+.btn,.field,.select,.tab,.chart-tools button{font-size:12px!important}
+th{font-size:10px!important}
+td{font-size:11px!important}
+.tag,.status,.pill{font-size:10px!important}
+.topbar{height:70px!important}
+.search{font-size:13px!important;min-height:40px!important}
+.orgswitch-copy strong{font-size:12px!important}
+.orgswitch-copy small{font-size:10px!important}
+
+/* The first navigation group is the primary operating cockpit. */
+.sidebar #nav>.navgroup:first-child{
+ margin:9px 8px 8px!important;padding:10px 8px 11px!important;
+ border:1px solid #f0c5ca!important;border-radius:13px!important;
+ background:linear-gradient(155deg,#fff0f1 0%,#fff8f8 72%,#fff 100%)!important;
+ box-shadow:0 5px 16px #9f26300b!important
+}
+.sidebar #nav>.navgroup:first-child .navlabel{color:#a52b39!important}
+.sidebar #nav>.navgroup:first-child .navbtn{color:#6f2932!important}
+.sidebar #nav>.navgroup:first-child .navbtn:hover{background:#ffe2e5!important;border-color:#f4c4c9!important;color:#81212d!important}
+.sidebar #nav>.navgroup:first-child .navbtn.active{
+ background:linear-gradient(100deg,#c83d4a,#a92c3b)!important;border-color:#a92c3b!important;
+ color:#fff!important;box-shadow:inset 3px 0 #7d1725,0 3px 9px #b4231825!important
+}
+.sidebar #nav>.navgroup:first-child .navbtn.active .navico{color:#fff!important}
+.sidebar #nav .navbtn[data-page="pricing"]{border-left:3px solid #c83d4a!important;background:#fff5f5!important;color:#a52b39!important}
+.sidebar #nav .navbtn[data-page="pricing"]:hover,.sidebar #nav .navbtn[data-page="pricing"].active{background:#c83d4a!important;color:#fff!important;border-color:#a92c3b!important}
+.sidebar #nav .navbtn[data-page="pricing"].active .navico{color:#fff!important}
+
+/* A clear, warm-red identity for the primary executive and commercial surfaces. */
+#content[data-workspace="dashboard"],#content[data-workspace="executive"],#content[data-workspace="cfo"],#content[data-workspace="pricing"]{
+ --workspace-accent:#c83d4a;--workspace-accent-soft:#fff0f1;--workspace-accent-border:#f1c5ca
+}
+#content[data-workspace="dashboard"] .heading,#content[data-workspace="executive"] .heading,#content[data-workspace="cfo"] .heading,#content[data-workspace="pricing"] .heading{
+ background:linear-gradient(105deg,#ffe9eb 0%,#fff4f4 48%,#fff 100%)!important;
+ border-color:#efc1c6!important;border-left-color:#c83d4a!important
+}
+#content[data-workspace="dashboard"] .card,#content[data-workspace="executive"] .card,#content[data-workspace="cfo"] .card,#content[data-workspace="pricing"] .card{
+ border-top:3px solid #d65a65!important
+}
+#content[data-workspace="dashboard"] .kpi,#content[data-workspace="executive"] .kpi,#content[data-workspace="cfo"] .kpi,#content[data-workspace="pricing"] .kpi{
+ background:linear-gradient(145deg,#fff 0%,#fff8f8 100%)!important
+}
+#content[data-workspace="dashboard"] .eyebrow,#content[data-workspace="executive"] .eyebrow,#content[data-workspace="cfo"] .eyebrow,#content[data-workspace="pricing"] .eyebrow{color:#b42332!important}
+#content[data-workspace="dashboard"] .btn.primary,#content[data-workspace="executive"] .btn.primary,#content[data-workspace="cfo"] .btn.primary,#content[data-workspace="pricing"] .btn.primary{
+ background:linear-gradient(135deg,#d95360,#b82f40)!important;border-color:#b82f40!important;color:#fff!important
+}
+#content[data-workspace="dashboard"] .tab.active,#content[data-workspace="executive"] .tab.active,#content[data-workspace="cfo"] .tab.active,#content[data-workspace="pricing"] .tab.active{
+ background:#fff0f1!important;border-color:#f1c5ca!important;color:#a52b39!important
+}
+
+/* Distinct but disciplined colour signatures across the remaining workspaces. */
+#content[data-workspace="leak"]{--workspace-accent:#c83d4a;--workspace-accent-soft:#fff0f1}
+#content[data-workspace="forecast"],#content[data-workspace="analytics"]{--workspace-accent:#2563eb;--workspace-accent-soft:#edf3ff}
+#content[data-workspace="customers"],#content[data-workspace="success"],#content[data-workspace="support"]{--workspace-accent:#0f8b78;--workspace-accent-soft:#e8f7f3}
+#content[data-workspace="imports"],#content[data-workspace="integrations"]{--workspace-accent:#0e7490;--workspace-accent-soft:#e8f6fa}
+#content[data-workspace="projects"],#content[data-workspace="capacity"]{--workspace-accent:#7c3aed;--workspace-accent-soft:#f3efff}
+#content[data-workspace="invoices"],#content[data-workspace="expenses"],#content[data-workspace="finance"]{--workspace-accent:#b7791f;--workspace-accent-soft:#fff7e5}
+#content[data-workspace="settings"],#content[data-workspace="enterprise"],#content[data-workspace="ric"]{--workspace-accent:#475569;--workspace-accent-soft:#f1f5f9}
+#content .heading .actions .btn.primary,#content .btn.primary{background:var(--workspace-accent,#1d4ed8)!important;border-color:var(--workspace-accent,#1d4ed8)!important;color:#fff!important}
+#content .heading .actions .btn.primary:hover,#content .btn.primary:hover{filter:brightness(.94)}
+#content .tabs .tab.active{color:var(--workspace-accent,#174ea6)!important;background:var(--workspace-accent-soft,#edf3ff)!important;border-color:color-mix(in srgb,var(--workspace-accent,#2563eb) 22%,white)!important}
+#content .kpi:after{background:color-mix(in srgb,var(--workspace-accent,#2563eb) 9%,transparent)!important}
+#content .cardhead .status.info{background:var(--workspace-accent-soft,#edf3ff)!important;color:var(--workspace-accent,#1d4ed8)!important}
+
+/* More generous touch targets and readable layouts on phones and tablets. */
+@media(max-width:1050px){
+ .content{padding:22px 18px 54px!important}
+ .heading h1{font-size:27px!important}
+ .kvalue{font-size:25px!important}
+}
+@media(max-width:760px){
+ .content{padding:17px 12px 46px!important}
+ .heading{padding:14px!important;gap:12px!important;flex-direction:column!important}
+ .heading h1{font-size:25px!important}
+ .sub{font-size:12px!important}
+ .card{padding:13px!important}
+ .card h2,.cardhead h2{font-size:13px!important}
+ .navbtn{min-height:42px!important}
+ .btn{min-height:40px!important}
+ .tabs .tab{min-height:40px!important;padding:10px 12px!important}
+ .kvalue{font-size:23px!important}
+ .sidebar #nav>.navgroup:first-child{margin:8px!important}
+}
+@media(max-width:420px){
+ .heading h1{font-size:23px!important}
+ .content .grid.kpis{gap:9px!important}
+ .kpi{min-height:96px!important}
+ .klabel,.kdelta{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .sidebar #nav>.navgroup:first-child,.heading,.card{scroll-behavior:auto!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
