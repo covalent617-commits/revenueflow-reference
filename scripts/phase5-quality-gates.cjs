@@ -19,7 +19,21 @@ const { chromium } = require('playwright');
     await page.locator('#content h1').first().waitFor();
     const heading = (await page.locator('#content h1').first().innerText()).trim();
     if (!heading) throw new Error('Workspace "' + route + '" rendered without a visible page heading.');
-    visited.push({ route, heading });
+    const routeWidths = [];
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(40);
+      const dimensions = await page.evaluate(() => ({
+        viewport: window.innerWidth,
+        document: document.documentElement.scrollWidth
+      }));
+      routeWidths.push({ width, document: dimensions.document });
+      if (dimensions.document > dimensions.viewport + 1) {
+        throw new Error('Horizontal overflow in workspace "' + route + '" at ' + width + 'px: document=' + dimensions.document + 'px.');
+      }
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    visited.push({ route, heading, responsiveWidths: routeWidths });
   }
 
   const viewportResults = [];
