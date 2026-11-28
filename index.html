@@ -572,7 +572,8 @@ function showReport(i){
  openModal('<div class="modalhead"><div><div class="eyebrow">Analytics report · '+String(i+1).padStart(2,'0')+'</div><h2>'+r[0]+'</h2></div><button class="btn" data-action="close-modal">✕</button></div><p class="sub">'+r[1]+'</p>'+metricHtml+'<div style="margin-top:12px">'+visual+'</div><p class="tiny">'+note+'</p>');
 }
 document.addEventListener('click',e=>{
-let risk=e.target.closest('[data-risk-case]');if(risk){riskCaseDetail(risk.dataset.riskCase);return;}\n let nav=e.target.closest('[data-page]');if(nav){render(nav.dataset.page);if(nav.dataset.openSimulator==='true')setAnalyticsTab('simulator');return}
+let risk=e.target.closest('[data-risk-case]');if(risk){riskCaseDetail(risk.dataset.riskCase);return;}
+ let nav=e.target.closest('[data-page]');if(nav){render(nav.dataset.page);if(nav.dataset.openSimulator==='true')setAnalyticsTab('simulator');return}
 let tab=e.target.closest('[data-leaktab]');if(tab){leakTab=tab.dataset.leaktab;render('leak');return}
 let at=e.target.closest('[data-analyticstab]');if(at){setAnalyticsTab(at.dataset.analyticstab);return}
 let report=e.target.closest('[data-report]');if(report){showReport(Number(report.dataset.report));return}
