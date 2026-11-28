@@ -1,6 +1,6 @@
 # Phase 4 — Motion and Interaction Experience
 
-**Status:** Implemented on the Phase 4 branch; automated browser acceptance and visual review are the merge gates.
+**Status:** Implemented, browser-verified and merged into `main`; Pages deployment verification is the final publication gate.
 
 ## Motion identity
 
