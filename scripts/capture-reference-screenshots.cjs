@@ -17,6 +17,13 @@ const fs = require('fs');
 
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.locator('#content h1').waitFor();
+  if (!(await page.locator('#rfTopBrain').isVisible())) throw new Error('Persistent top-bar Intelligence brain control is missing.');
+  if (!(await page.locator('#rfCompassLoader').isVisible())) throw new Error('Initial dual-motion compass loader did not render.');
+  await page.locator('#rfCompassLoader').waitFor({ state: 'detached', timeout: 3000 });
+  await page.locator('#rfTopBrain').click();
+  if (!(await page.locator('#assistant').isVisible())) throw new Error('Top-bar brain control did not open RevenueFlow Intelligence.');
+  await page.locator('#assistant [data-action="close-assistant"]').click().catch(()=>{});
+
   await shot('01-dashboard');
   if (await page.locator('#roleSelect, .persona-wrap, .rolepick').count()) throw new Error('Self-service role selector must be removed from the interface.');
   if (!(await page.locator('#roleLabel').innerText()).includes('Owner')) throw new Error('Signed-in profile must show the assigned read-only membership role.');
