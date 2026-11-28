@@ -554,6 +554,24 @@ tbody tr:hover td{background:#f8fafc!important}
  .global-search-results{position:fixed!important;top:68px!important;left:12px!important;right:12px!important;max-height:65vh}
 }
 
+
+/* Phase 2 visual QA corrections — mobile grid and brand-aligned quick controls */
+@media(max-width:760px){
+ .app{grid-template-columns:minmax(0,1fr)!important}
+ .main{grid-column:1/-1;width:100%;min-width:0}
+ .content{width:100%;max-width:100%;min-width:0}
+}
+.notification-toggle{background:#fff!important;border:1px solid #e3e8ef!important;border-radius:9px!important;color:#475467!important;box-shadow:0 1px 2px #17203308}
+.notification-toggle:hover,.notification-toggle[aria-expanded=true]{background:#edf3ff!important;border-color:#c9d9fb!important;color:#1d4ed8!important}
+.notification-bell{stroke:currentColor!important}
+.notification-toggle .dot{background:#d64545!important;box-shadow:0 0 0 2px #fff!important}
+.brain-orbit{background:radial-gradient(circle,#edf3ff 0,#f8fafc 68%,transparent 70%)!important;box-shadow:0 0 0 1px #dce6f5!important}
+.brain-core{filter:drop-shadow(0 1px 2px #17365d22)!important}
+.brain-orbit i{border-color:#2563eb88!important}
+.brain-orbit b{border-color:#0f766e77!important}
+.assistantmobile button{background:#1d4ed8!important;border:1px solid #1d4ed8!important;color:#fff!important;box-shadow:0 5px 16px #1d4ed833!important}
+.assistantmobile button:hover{background:#1e40af!important}
+
 </style>
 </head>
 <body>
