@@ -8,6 +8,23 @@ const { chromium } = require('playwright');
   await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
   await page.locator('#content h1').first().waitFor();
 
+  const assistant = page.locator('#assistant');
+  const initialAssistantDisplay = await assistant.evaluate(node => getComputedStyle(node).display);
+  if (initialAssistantDisplay !== 'none') {
+    throw new Error('RevenueFlow Intelligence assistant should not obscure the workspace on initial load.');
+  }
+  await page.locator('#rfTopBrain').click();
+  const assistantOpened = await page.evaluate(() => ({
+    display: getComputedStyle(document.querySelector('#assistant')).display,
+    focusedInput: document.activeElement?.id
+  }));
+  if (assistantOpened.display === 'none' || assistantOpened.focusedInput !== 'assistantInput') {
+    throw new Error('Top-bar Intelligence control did not open and focus the assistant: ' + JSON.stringify(assistantOpened));
+  }
+  await page.locator('#assistant [data-action="assistant-close"]').click();
+  const assistantClosed = await assistant.evaluate(node => getComputedStyle(node).display);
+  if (assistantClosed !== 'none') throw new Error('Assistant close control did not dismiss the panel.');
+
   const routes = await page.locator('.navbtn[data-page]').evaluateAll(nodes =>
     [...new Set(nodes.map(node => node.dataset.page).filter(Boolean))]
   );
