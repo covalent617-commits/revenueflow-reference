@@ -13,7 +13,13 @@ const fs = require('fs');
     await page.locator('#content h1').first().waitFor();
     await page.waitForTimeout(120);
   };
-  const shot = async name => page.screenshot({ path: 'artifacts/' + name + '.png', fullPage: true });
+  const shot = async name => {
+    const toast = page.locator('#toast');
+    if (await toast.isVisible().catch(() => false)) {
+      await toast.waitFor({ state: 'hidden', timeout: 5000 });
+    }
+    return page.screenshot({ path: 'artifacts/' + name + '.png', fullPage: true });
+  };
 
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.locator('#content h1').waitFor();
