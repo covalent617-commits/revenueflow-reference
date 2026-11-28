@@ -2,7 +2,7 @@
 **Date:** 28 November 2026  
 **Design foundation:** [Visual Design System](VISUAL-DESIGN-SYSTEM.md)  
 **Scope:** Shared application shell and reusable interface components  
-**Status:** Implementation prepared; automated browser recheck pending after visual-QA correction.
+**Status:** Source validation and Chromium browser acceptance passed; desktop and mobile screenshots reviewed. Awaiting merge and deployment verification.
 
 ## Objective
 
@@ -57,10 +57,10 @@ Apply the Phase 1 white-first, colour-rich, navy-anchored system to the shared i
 - [x] Modals, drawers, popovers, assistant and feedback elements use consistent surfaces.
 - [x] Desktop/tablet/mobile responsive rules added for the shared interface.
 - [x] Global reduced-motion and visible-focus foundations inherited from Phase 1.
-- [ ] GitHub source validation passes on this phase branch.
-- [ ] Chromium browser smoke and screenshot suite passes on this phase branch.
-- [ ] Rendered screenshots reviewed at desktop and mobile breakpoints.
-- [ ] Any visual defects exposed by screenshots or browser tests corrected and retested.
+- [x] GitHub source validation passes on this phase branch.
+- [x] Chromium browser smoke and screenshot suite passes on this phase branch.
+- [x] Rendered screenshots reviewed at desktop and mobile breakpoints.
+- [x] Any visual defects exposed by screenshots or browser tests corrected and retested.
 
 ## Boundaries
 
@@ -73,7 +73,7 @@ Apply the Phase 1 white-first, colour-rich, navy-anchored system to the shared i
 
 The first Chromium screenshot set showed that the shared desktop shell looked consistent but the mobile main column was constrained by a later desktop grid declaration. The Phase 2 layer has now explicitly reset the application grid to a single column below the mobile breakpoint and ensured the main content spans the viewport. The same review also identified dark/gold notification and assistant quick-launch treatments that did not align with the new action palette; these were brought into the light neutral/blue system.
 
-A fresh browser run and screenshot review are required for the final candidate after these corrections.
+The corrected candidate passed GitHub source validation and Chromium browser smoke/screenshot capture (run 46148131049 and run 46148131058). The final desktop dashboard and 390px mobile dashboard screenshots were inspected; the mobile main content now spans the viewport and the quick controls use the white/blue brand palette.
 
 ## Change summary
 
