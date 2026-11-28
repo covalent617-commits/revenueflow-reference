@@ -1,6 +1,6 @@
 # Phase 5 — Global Refinement and Quality Assurance
 
-**Status:** Quality-gate implementation added; execution and remediation are in progress. Phase completion requires passing CI, review of browser evidence and verified publication.
+**Status:** Global browser quality gates passed; screenshot capture has been refined to wait for transient notifications before final evidence review. Merge and publication verification remain.
 
 ## Scope
 
@@ -19,7 +19,7 @@ Phase 5 is the cross-product quality pass over the existing 27-level reference e
 
 `scripts/phase5-quality-gates.cjs` visits each navigation route, checks page headings, tests 13 viewport widths (320–1920px), verifies initial keyboard focus, checks reduced-motion behaviour and fails on uncaught browser runtime errors.
 
-The dedicated GitHub Actions workflow runs these gates on the Phase 5 branch, pull requests to main and main pushes.
+The dedicated GitHub Actions workflow runs these gates on the Phase 5 branch, pull requests to main and main pushes. First completed browser-quality run: [run 46152238576](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152238576) passed. It visited 46 navigation routes, checked 13 viewport widths from 320px to 1920px with no document overflow, confirmed keyboard focus on the workspace switcher, verified reduced-motion disables brain and compass animations, and reported zero runtime errors. The existing specialist browser suite also passed: [run 46152238569](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152238569). Screenshot review exposed transient navigation toasts in some captures, so the capture helper now waits for them to clear before taking final screenshots; the refreshed suite must pass before final merge.
 
 ## Completion criteria
 
