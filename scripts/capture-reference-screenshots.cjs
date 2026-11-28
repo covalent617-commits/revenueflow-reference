@@ -243,7 +243,7 @@ const fs = require('fs');
   if (!(await page.locator('#content').innerText()).includes('Recorded costs')) throw new Error('Expenses and cost register did not render.');
   await shot('16a-finance-expenses');
   await go('commissions');
-  if (!(await page.locator('#content').innerText()).includes('Sales compensation')) throw new Error('Commission workspace did not render.');
+  if (!(await page.locator('#content h1').innerText()).includes('Commissions')) throw new Error('Commission workspace did not render.');
   await shot('16b-finance-commissions');
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
