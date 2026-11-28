@@ -572,6 +572,116 @@ tbody tr:hover td{background:#f8fafc!important}
 .assistantmobile button{background:#1d4ed8!important;border:1px solid #1d4ed8!important;color:#fff!important;box-shadow:0 5px 16px #1d4ed833!important}
 .assistantmobile button:hover{background:#1e40af!important}
 
+
+
+/* Phase 3 — specialist workspace visual systems · 2026-11-28 */
+#content{--workspace-accent:var(--rf-accent-blue);--workspace-accent-soft:var(--rf-accent-blue-soft)}
+#content[data-workspace="dashboard"],#content[data-workspace="executive"],#content[data-workspace="cfo"]{--workspace-accent:#1d4ed8;--workspace-accent-soft:#edf3ff}
+#content[data-workspace="leak"]{--workspace-accent:#b42318;--workspace-accent-soft:#fff0ef}
+#content[data-workspace="analytics"],#content[data-workspace="forecast"]{--workspace-accent:#6941c6;--workspace-accent-soft:#f3efff}
+#content[data-workspace="imports"],#content[data-workspace="integrations"]{--workspace-accent:#0f766e;--workspace-accent-soft:#e6f5f3}
+#content[data-workspace="invoices"],#content[data-workspace="expenses"],#content[data-workspace="commissions"]{--workspace-accent:#0f766e;--workspace-accent-soft:#e6f5f3}
+#content[data-workspace="intelligence"],#content[data-workspace="ai-inbox"],#content[data-workspace="team-inbox"]{--workspace-accent:#6941c6;--workspace-accent-soft:#f3efff}
+#content[data-workspace="documents"]{--workspace-accent:#0e7490;--workspace-accent-soft:#e8f7fa}
+#content[data-workspace="workflows"],#content[data-workspace="command-centre"]{--workspace-accent:#2563eb;--workspace-accent-soft:#edf3ff}
+#content[data-workspace="success"],#content[data-workspace="customers"]{--workspace-accent:#0f766e;--workspace-accent-soft:#e6f5f3}
+#content .heading{position:relative;padding:2px 0 16px;border-bottom:1px solid var(--rf-color-border);align-items:center}
+#content .heading:before{content:"";position:absolute;left:0;bottom:-1px;width:54px;height:3px;border-radius:3px;background:var(--workspace-accent)}
+#content .heading .eyebrow{color:var(--workspace-accent)!important}
+#content .heading h1{letter-spacing:-.052em}
+#content .heading .actions .btn.primary{background:var(--workspace-accent)!important;border-color:var(--workspace-accent)!important;color:#fff!important;box-shadow:0 3px 9px color-mix(in srgb,var(--workspace-accent) 18%,transparent)}
+#content .heading .actions .btn.primary:hover{filter:brightness(.94)}
+#content .card{background:linear-gradient(180deg,#fff 0%,#fff 75%,#fcfdff 100%)!important;border:1px solid #e4e9f0!important;border-radius:13px!important;box-shadow:0 1px 2px #17203305,0 7px 22px #17203308!important;color:var(--rf-color-text)!important;transition:border-color 160ms ease,box-shadow 160ms ease,transform 160ms ease}
+#content .card:hover{border-color:#d5deea!important;box-shadow:0 3px 8px #17203308,0 12px 28px #1720330b!important}
+#content .card h2,#content .cardhead h2{color:#1d2939!important;letter-spacing:-.018em}
+#content .card .sub,#content .card .tiny,#content .card .metricnote{color:#667085!important}
+#content .kpi{position:relative;overflow:hidden;padding:17px 17px 15px!important;border-top:3px solid var(--workspace-accent)!important}
+#content .kpi:after{width:112px;height:112px;right:-42px;top:-48px;background:var(--workspace-accent-soft)!important;opacity:.9}
+#content .kpi .klabel{color:#667085!important;font-weight:650;letter-spacing:.015em}
+#content .kpi .kvalue{position:relative;z-index:1;color:#172033!important;font-size:27px;letter-spacing:-.055em}
+#content .kpi .kdelta{position:relative;z-index:1;color:#667085!important}
+#content .tabs{gap:7px;border-bottom:1px solid #e4e9f0;padding-bottom:0}
+#content .tab{color:#667085!important;border-radius:8px 8px 0 0;padding:10px 13px;font-weight:600}
+#content .tab:hover{background:#f7f9fc!important;color:#344054!important}
+#content .tab.active{background:var(--workspace-accent-soft)!important;border-color:transparent!important;color:var(--workspace-accent)!important;box-shadow:inset 0 -2px var(--workspace-accent);font-weight:750}
+#content .tablewrap,#content .risk-register .tablewrap{border:1px solid #e5eaf1;border-radius:11px;background:#fff;box-shadow:0 2px 8px #17203305}
+#content table{min-width:640px}
+#content th{background:#f7f9fc!important;color:#667085!important;border-bottom:1px solid #e5eaf1;font-size:10px;letter-spacing:.025em;text-transform:uppercase}
+#content td{color:#344054!important;border-top:1px solid #edf0f4!important;font-size:11px}
+#content tbody tr:hover td{background:#f8faff!important}
+#content .btn{background:#fff;color:#344054;border-color:#d9e0e9;border-radius:8px;font-weight:650;transition:background 140ms ease,border-color 140ms ease,transform 140ms ease}
+#content .btn:hover:not(:disabled){background:#f8fafc;border-color:#b9c7d8;color:#172033;transform:translateY(-1px)}
+#content .btn.primary{background:var(--workspace-accent);border-color:var(--workspace-accent);color:#fff}
+#content .field,#content .select{background:#fff!important;border:1px solid #d7dee8!important;color:#172033!important;border-radius:8px}
+#content .notice{background:#f8fafc!important;border:1px solid #e2e8f0!important;border-left:3px solid var(--workspace-accent)!important;color:#475467!important;border-radius:9px;padding:12px 14px}
+#content .status{border-radius:999px;font-weight:700;padding:4px 8px}
+#content .chart-tools button{background:#fff!important;border-color:#dce3ec!important;color:#667085!important;border-radius:7px}
+#content .chart-tools button[aria-pressed="true"]{background:var(--workspace-accent-soft)!important;border-color:color-mix(in srgb,var(--workspace-accent) 24%,white)!important;color:var(--workspace-accent)!important}
+#content .chartbox{padding:8px 4px 2px}
+#content .chartgrid{stroke:#e9edf3!important}
+#content .chartline{stroke:var(--rf-chart-1)}
+#content .chartline2{stroke:var(--rf-chart-2)}
+#content .bartrack,.progress{background:#edf1f6!important}
+#content .barfill{background:var(--workspace-accent)}
+#content .flow span{background:#f8fafc!important;border-color:#e3e8ef!important;color:#344054!important;border-radius:8px}
+#content .flow em{color:var(--workspace-accent)!important}
+#content .signal{border-color:#edf0f4!important}
+#content .signal strong{color:#1d2939}
+#content .signal p{color:#667085!important}
+#content .sigicon{background:var(--workspace-accent-soft)!important;color:var(--workspace-accent)!important}
+#content .checkrow{border-color:#edf0f4!important;color:#344054}
+#content .metricnote{line-height:1.6}
+#content .empty{color:#667085!important;background:#fafbfd;border:1px dashed #dce3ec;border-radius:9px}
+#content .report{background:#fff!important;border:1px solid #e5eaf1!important}
+#content .report:hover{border-color:var(--workspace-accent)!important;box-shadow:0 10px 24px #1720330c!important}
+#content .report .ico{color:var(--workspace-accent)!important}
+#content .risk-overview{background:linear-gradient(115deg,#fff 0%,#fff 70%,#fff7f6 100%);border:1px solid #f0e2e1;border-radius:14px;padding:20px;margin:0 0 16px;box-shadow:0 5px 18px #7f1d1d08}
+#content .risk-ring svg circle:first-child{stroke:#f0f2f5!important}
+#content .risk-ring .ring-value{fill:#172033!important;font-weight:800}
+#content .risk-ring .ring-label{fill:#667085!important}
+#content .risk-stat{background:#fff!important;border:1px solid #e8ebf0!important;border-radius:10px}
+#content .risk-register{border-top:3px solid #b42318!important}
+#content .risk-lifecycle>div{background:#fff!important;border:1px solid #e5eaf1!important;border-radius:9px}
+#content .risk-rules>div{background:#fafbfd!important;border:1px solid #e8edf3!important;border-radius:9px}
+#content .dashboard-grid{gap:16px}
+#content .dashboard-widget .card{height:100%}
+#content[data-workspace="dashboard"] .dashboard-widget[data-widget="revenue"] .card{border-top:3px solid #2563eb!important}
+#content[data-workspace="dashboard"] .dashboard-widget[data-widget="priority"] .card{border-top:3px solid #d97706!important}
+#content[data-workspace="dashboard"] .dashboard-widget[data-widget="finance"] .card{border-top:3px solid #0f766e!important}
+#content .intel-hero{background:radial-gradient(circle at 88% 10%,#e9e3ff 0,transparent 32%),linear-gradient(120deg,#fff 0%,#f8f7ff 100%)!important;border:1px solid #e5defb!important;border-radius:16px!important;color:#172033!important;box-shadow:0 10px 30px #6941c610}
+#content .intel-hero h2{color:#1d2939!important;letter-spacing:-.045em}
+#content .intel-hero p{color:#475467!important}
+#content .intel-orb{background:radial-gradient(circle,#fff 0,#e8e1ff 70%)!important;border:1px solid #d9cdf9;box-shadow:0 0 0 7px #f3efff,0 8px 24px #6941c61c}
+#content .intel-node{background:#fff!important;border:1px solid #e5defb!important;border-radius:12px!important;box-shadow:0 5px 18px #6941c60a}
+#content .intel-tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid #e5eaf1;padding:0 0 10px;margin:16px 0}
+#content .intel-tabs button{background:#fff;border:1px solid #e2e7ef;border-radius:8px;padding:9px 12px;color:#667085;font-weight:650}
+#content .intel-tabs button[aria-selected="true"]{background:#f3efff;border-color:#ded4fb;color:#6941c6}
+#content .intel-evidence{background:#faf9ff!important;border:1px solid #e8e2f7!important;border-radius:9px!important;color:#344054}
+#content .import-drop{background:linear-gradient(135deg,#f4fbfa,#fff)!important;border:1.5px dashed #9ccfc8!important;border-radius:12px!important;color:#344054!important;min-height:142px;transition:border-color 140ms ease,background 140ms ease}
+#content .import-drop:hover{border-color:#0f766e!important;background:#effaf8!important}
+#content .import-drop .ico{color:#0f766e!important}
+#content .doc-preview{background:linear-gradient(145deg,#fff,#f5f8fb)!important;border:1px solid #dfe6ee!important;border-radius:10px!important;box-shadow:inset 0 0 0 5px #fafbfd}
+#content .doc-preview h2{color:#172033!important}
+#content .extracted-field{border-color:#edf0f4!important}
+#content .extracted-field input{background:#fff!important;border-color:#dce3ec!important;color:#172033!important}
+#content .p8-hero{background:linear-gradient(115deg,#fff,#f4f7fb)!important;color:#172033!important;border:1px solid #e3e8ef!important;border-radius:14px}
+#content .p8-hero h2{color:#172033!important}
+@media(max-width:900px){#content .heading{align-items:flex-start;flex-direction:column}#content .heading .actions{width:100%}#content .heading .actions .btn{flex:0 0 auto}}
+@media(max-width:760px){#content .content{padding:18px 14px 48px}#content .grid.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#content .risk-overview{padding:14px}#content .intel-tabs{overflow-x:auto;flex-wrap:nowrap}#content .intel-tabs button{white-space:nowrap;flex:none}#content .card{padding:13px!important}#content .heading h1{font-size:25px}}
+@media(max-width:420px){#content .grid.kpis{grid-template-columns:1fr 1fr;gap:9px}#content .kpi .kvalue{font-size:22px}#content .heading .actions .btn{font-size:10px;padding:7px 9px}}
+
+
+/* Phase 3 visual QA refinement — chart legibility and finance donut contrast */
+#content .chart-axis{fill:#667085!important}
+#content .chart-axis-title{fill:#475467!important}
+#content .chart-legend{color:#475467!important}
+#content .donut:before{background:#fff!important;border:1px solid #e5eaf1;box-shadow:0 1px 3px #1720330a}
+#content .donut-center{color:#172033!important}
+#content .donut-center small{color:#667085!important}
+#content .donut-legend{color:#475467!important}
+#content .donut-legend span{color:#475467!important}
+#content .donut-legend b{color:#172033!important}
+
 </style>
 </head>
 <body>
@@ -861,7 +971,7 @@ document.addEventListener('input',e=>{if(e.target.id==='levelSearch')filterProdu
 document.addEventListener('change',e=>{if(e.target.id==='levelGroup')filterProductLevels();});
 
 
-function invoicePage(){return sectionHead('Finance operations','Invoices & Receivables','Track invoice balances, payment allocations, ageing and disputes.','<button class="btn" data-action="finance-add" data-kind="payment">Record payment</button><button class="btn primary" data-action="finance-add" data-kind="invoice">＋ Create invoice</button>')+notice('Illustrative finance data. This page does not issue invoices or move money.')+'<div class="grid kpis">'+kpi('Outstanding',money(financeInvoices.reduce((a,x)=>a+x.amount-x.paid,0)),'Invoice balances','warn')+kpi('Collected',money(financeInvoices.reduce((a,x)=>a+x.paid,0)),'Allocated receipts','good')+kpi('Overdue',String(financeInvoices.filter(x=>x.status==='Overdue').length),'Collection review','bad')+kpi('Disputed',String(financeInvoices.filter(x=>x.status==='Disputed').length),'Resolution needed','warn')+'</div><div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Source quote</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead><tbody>'+financeInvoices.map((x,i)=>'<tr><td>'+escapeHtml(x.id)+'</td><td>'+escapeHtml(x.customer)+'</td><td>'+escapeHtml(x.source)+'</td><td>'+money(x.amount)+'</td><td>'+money(x.paid)+'</td><td>'+money(x.amount-x.paid)+'</td><td>'+badge(x.status)+'</td><td><button class="btn small" data-action="finance-payment" data-invoice="'+i+'" '+(x.amount<=x.paid||x.status==='Disputed'?'disabled':'')+'>Allocate payment</button></td></tr>').join('')+'</tbody></table></div><section class="card" style="margin-top:13px"><h2>Payment allocation register</h2>'+financePayments.map(p=>'<p>'+escapeHtml(p.ref)+' · '+escapeHtml(p.invoice)+' · '+money(p.amount)+' · '+escapeHtml(p.method)+'</p>').join('')+'</section>'}
+function invoicePage(){return sectionHead('Finance operations','Invoices & Receivables','Track invoice balances, payment allocations, ageing and disputes.','<button class="btn" data-action="finance-add" data-kind="payment">Record payment</button><button class="btn primary" data-action="finance-add" data-kind="invoice">＋ Create invoice</button>')+notice('Illustrative finance data. This page does not issue invoices or move money.')+'<div class="grid kpis">'+kpi('Outstanding',money(financeInvoices.reduce((a,x)=>a+x.amount-x.paid,0)),'Invoice balances','warn')+kpi('Collected',money(financeInvoices.reduce((a,x)=>a+x.paid,0)),'Allocated receipts','good')+kpi('Overdue',String(financeInvoices.filter(x=>x.status==='Overdue').length),'Collection review','bad')+kpi('Disputed',String(financeInvoices.filter(x=>x.status==='Disputed').length),'Resolution needed','warn')+'</div><div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Source quote</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead><tbody>'+financeInvoices.map((x,i)=>'<tr><td>'+escapeHtml(x.id)+'</td><td>'+escapeHtml(x.customer)+'</td><td>'+escapeHtml(x.source)+'</td><td>'+money(x.amount)+'</td><td>'+money(x.paid)+'</td><td>'+money(x.amount-x.paid)+'</td><td>'+badge(x.status)+'</td><td><button class="btn small" data-action="finance-payment" data-invoice="'+i+'" '+(x.amount<=x.paid||x.status==='Disputed'?'disabled':'')+'>Allocate payment</button></td></tr>').join('')+'</tbody></table></div><section class="card" style="margin-top:13px"><h2>Payment allocation register</h2>'+(financePayments.length?financePayments.map(p=>'<p>'+escapeHtml(p.ref)+' · '+escapeHtml(p.invoice)+' · '+money(p.amount)+' · '+escapeHtml(p.method)+'</p>').join(''):'<div class="empty">No payments allocated yet. Record or allocate a payment to populate this register.</div>')+'</section>'}
 function expensePage(){return sectionHead('Financial control','Expenses & Costs','Capture supplier and project costs, approvals and margin impact.','<button class="btn primary" data-action="finance-add" data-kind="expense">＋ Add expense</button>')+notice('Illustrative cost records. No supplier payment or accounting export is performed.')+'<div class="grid kpis">'+kpi('Recorded costs',money(financeExpenses.reduce((a,x)=>a+x.amount,0)),'Sample register')+kpi('Awaiting approval',String(financeExpenses.filter(x=>x.status==='Pending').length),'Finance review','warn')+'</div><div class="tablewrap"><table><thead><tr><th>Expense</th><th>Supplier / source</th><th>Category</th><th>Amount</th><th>Status</th></tr></thead><tbody>'+financeExpenses.map(x=>'<tr><td>'+escapeHtml(x.name)+'</td><td>'+escapeHtml(x.supplier)+'</td><td>'+escapeHtml(x.category)+'</td><td>'+money(x.amount)+'</td><td>'+badge(x.status)+'</td></tr>').join('')+'</tbody></table></div><p class="metricnote">Production controls need receipt evidence, approval authority, project allocation and auditable status transitions.</p>'}
 function commissionPage(){return sectionHead('Sales compensation','Commissions','Review eligibility, calculation basis, adjustments, approvals and payout status.','<button class="btn primary" data-action="finance-add" data-kind="commission">＋ Add commission</button>')+notice('Illustrative commission amounts; no payroll or payout service is connected.')+'<div class="grid kpis">'+kpi('Pending',money(financeCommissions.filter(x=>x.status==='Pending').reduce((a,x)=>a+x.amount,0)),'Awaiting review','warn')+kpi('Approved',money(financeCommissions.filter(x=>x.status==='Approved').reduce((a,x)=>a+x.amount,0)),'Ready for payout','good')+kpi('Paid',money(financeCommissions.filter(x=>x.status==='Paid').reduce((a,x)=>a+x.amount,0)),'Recorded as paid')+'</div><div class="tablewrap"><table><thead><tr><th>Payee</th><th>Opportunity</th><th>Basis</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody>'+financeCommissions.map((x,i)=>'<tr><td>'+escapeHtml(x.payee)+'</td><td>'+escapeHtml(x.opportunity)+'</td><td>'+escapeHtml(x.basis)+'</td><td>'+money(x.amount)+'</td><td>'+badge(x.status)+'</td><td><button class="btn small" data-action="commission-approve" data-index="'+i+'" '+(x.status!=='Pending'?'disabled':'')+'>Approve preview</button></td></tr>').join('')+'</tbody></table></div><p class="metricnote">Approval here changes only session state. Commission policy and payroll treatment require organisation configuration.</p>'}
 

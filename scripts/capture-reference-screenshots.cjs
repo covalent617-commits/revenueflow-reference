@@ -226,6 +226,26 @@ const fs = require('fs');
   await page.locator('#content .chart-tools [data-chart-type="table"]').first().click();
   if (!(await page.locator('#content .chart-table').count())) throw new Error('Chart presentation switcher did not render its accessible data table.');
 
+  // Phase 3 specialist-workspace acceptance: Intelligence Hub and finance registers.
+  await go('intelligence');
+  if (!(await page.locator('#content').innerText()).includes('RevenueFlow Intelligence')) throw new Error('Intelligence Hub did not render its workspace-aware overview.');
+  if (!(await page.locator('#content .intel-hero').count())) throw new Error('Intelligence Hub hero surface is missing.');
+  await page.locator('[data-action="intel-tab"][data-tab="accounts"]').click();
+  if (!(await page.locator('#intelPanel').innerText()).includes('Westlake Industries')) throw new Error('Account Brains did not render the account brief cards.');
+  await shot('15-intelligence-hub-accounts');
+  await page.locator('[data-action="intel-tab"][data-tab="research"]').click();
+  if (!(await page.locator('#intelPanel').innerText()).includes('Research quality standard')) throw new Error('Research quality and evidence panel is missing.');
+  await shot('15a-intelligence-research');
+  await go('invoices');
+  if (!(await page.locator('#content').innerText()).includes('Payment allocation register')) throw new Error('Finance receivables register did not render.');
+  await shot('16-finance-receivables');
+  await go('expenses');
+  if (!(await page.locator('#content').innerText()).includes('Recorded costs')) throw new Error('Expenses and cost register did not render.');
+  await shot('16a-finance-expenses');
+  await go('commissions');
+  if (!(await page.locator('#content h1').innerText()).includes('Commissions')) throw new Error('Commission workspace did not render.');
+  await shot('16b-finance-commissions');
+
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   mobile.on('pageerror', error => pageErrors.push('mobile: ' + error.message));
   await mobile.goto(base, { waitUntil: 'networkidle' });
