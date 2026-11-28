@@ -116,3 +116,12 @@ RFIOS is an umbrella architecture, not an additional level in the canonical 27-l
 The [Enterprise Trust & Assurance Architecture](enterprise-trust.html) defines RevenueFlow's trust boundaries and control planes, tenant isolation, identity and privileged access, audit/event integrity, privacy and data lifecycle, application/API security, AI and agent safeguards, software supply-chain assurance, environment and deployment governance, backup and disaster recovery, observability and service objectives, incident response, enterprise governance and evidence-led readiness gates.
 
 Phase 5 is a target security and operational assurance specification. It does not claim that the controls are implemented, independently verified, certified or staffed; no cloud provider, data residency, RPO, RTO, SLA or certification is asserted without evidence.
+
+
+## Phase 6 — Commercial Strategy, Customer Validation & Investor Readiness
+
+The [Commercial Strategy & Investor Readiness](commercial-strategy.html) specification connects RevenueFlow's product strategy to B2B market entry, beachhead selection, buyer roles, customer discovery, value measurement, customer lifecycle, workspace packaging, current pricing direction, RIC economics, go-to-market, sales governance, onboarding, retention, metrics, unit economics, fundraising evidence and commercial risks.
+
+The beachhead remains evidence-led and open. B2B service businesses are a discovery hypothesis, not a validated ICP. The listed pricing is current planning direction, not proof of willingness to pay or necessarily a live checkout offer. RIC allowances, rollover and top-up terms remain open. The page does not claim customer traction, revenue, funding, product readiness or investment returns.
+
+The six-phase reference-site transformation is now documented in source. This does not mean the RevenueFlow application itself is complete or that all described capabilities are implemented.
