@@ -1,0 +1,82 @@
+const { chromium } = require('playwright');
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const errors = [];
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await page.locator('#content h1').first().waitFor();
+
+  const routes = await page.locator('.navbtn[data-page]').evaluateAll(nodes =>
+    [...new Set(nodes.map(node => node.dataset.page).filter(Boolean))]
+  );
+  const visited = [];
+  for (const route of routes) {
+    const link = page.locator('.navbtn[data-page="' + route + '"]').first();
+    if (!(await link.count())) continue;
+    await link.click();
+    await page.locator('#content h1').first().waitFor();
+    const heading = (await page.locator('#content h1').first().innerText()).trim();
+    if (!heading) throw new Error('Workspace "' + route + '" rendered without a visible page heading.');
+    visited.push({ route, heading });
+  }
+
+  const viewportResults = [];
+  for (const width of [320, 360, 375, 390, 430, 560, 760, 768, 900, 1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(60);
+    const dimensions = await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      document: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth
+    }));
+    viewportResults.push({ width, ...dimensions });
+    if (dimensions.document > dimensions.viewport + 1) {
+      throw new Error('Horizontal page overflow at ' + width + 'px: document=' + dimensions.document + 'px.');
+    }
+  }
+
+  const keyboard = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await keyboard.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await keyboard.keyboard.press('Tab');
+  const focus = await keyboard.evaluate(() => ({
+    tag: document.activeElement?.tagName,
+    name: document.activeElement?.getAttribute('aria-label') || document.activeElement?.innerText?.trim() || document.activeElement?.getAttribute('title') || ''
+  }));
+  if (!focus.tag || focus.tag === 'BODY') throw new Error('Keyboard navigation did not move focus to an interactive control.');
+
+  const reduced = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+    reducedMotion: 'reduce'
+  });
+  await reduced.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  const motion = await reduced.evaluate(() => {
+    const brain = document.querySelector('.rf-top-brain .rf-brain-glyph');
+    const ring = document.querySelector('.rf-compass-ring');
+    const loader = document.querySelector('#rfCompassLoader');
+    return {
+      brainAnimation: brain ? getComputedStyle(brain).animationName : 'missing',
+      compassAnimation: ring ? getComputedStyle(ring).animationName : 'missing',
+      loaderDisplay: loader ? getComputedStyle(loader).display : 'removed'
+    };
+  });
+  if (motion.brainAnimation !== 'none' || motion.compassAnimation !== 'none') {
+    throw new Error('Reduced-motion preference did not disable continuous brand animations: ' + JSON.stringify(motion));
+  }
+  if (errors.length) throw new Error('Browser runtime errors: ' + errors.join(' | '));
+
+  console.log(JSON.stringify({
+    result: 'PASS',
+    routesVisited: visited.length,
+    visited,
+    viewportResults,
+    firstKeyboardFocus: focus,
+    reducedMotion: motion,
+    runtimeErrors: errors.length
+  }, null, 2));
+  await browser.close();
+})().catch(error => {
+  console.error(error);
+  process.exit(1);
+});
