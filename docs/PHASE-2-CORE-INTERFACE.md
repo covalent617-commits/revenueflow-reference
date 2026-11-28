@@ -2,7 +2,7 @@
 **Date:** 28 November 2026  
 **Design foundation:** [Visual Design System](VISUAL-DESIGN-SYSTEM.md)  
 **Scope:** Shared application shell and reusable interface components  
-**Status:** Implementation prepared; automated browser acceptance pending.
+**Status:** Implementation prepared; automated browser recheck pending after visual-QA correction.
 
 ## Objective
 
@@ -68,6 +68,12 @@ Apply the Phase 1 white-first, colour-rich, navy-anchored system to the shared i
 - This phase does not add an incomplete dark-mode switch.
 - This phase does not claim a production application has been deployed. The repository is a product reference prototype, and source/CI evidence must be described accurately.
 - Passing automated smoke tests is not equivalent to a complete human visual inspection.
+
+## Visual QA findings
+
+The first Chromium screenshot set showed that the shared desktop shell looked consistent but the mobile main column was constrained by a later desktop grid declaration. The Phase 2 layer has now explicitly reset the application grid to a single column below the mobile breakpoint and ensured the main content spans the viewport. The same review also identified dark/gold notification and assistant quick-launch treatments that did not align with the new action palette; these were brought into the light neutral/blue system.
+
+A fresh browser run and screenshot review are required for the final candidate after these corrections.
 
 ## Change summary
 
