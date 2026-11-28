@@ -53,13 +53,17 @@ const { chromium } = require('playwright');
   await reduced.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
   const motion = await reduced.evaluate(() => {
     const brain = document.querySelector('.rf-top-brain .rf-brain-glyph');
-    const ring = document.querySelector('.rf-compass-ring');
-    const loader = document.querySelector('#rfCompassLoader');
-    return {
+    // The startup loader intentionally removes itself. Create a temporary
+    // styled compass ring so the reduced-motion CSS can be tested independently.
+    const ring = document.createElement('div');
+    ring.className = 'rf-compass-ring';
+    document.body.appendChild(ring);
+    const result = {
       brainAnimation: brain ? getComputedStyle(brain).animationName : 'missing',
-      compassAnimation: ring ? getComputedStyle(ring).animationName : 'missing',
-      loaderDisplay: loader ? getComputedStyle(loader).display : 'removed'
+      compassAnimation: getComputedStyle(ring).animationName
     };
+    ring.remove();
+    return result;
   });
   if (motion.brainAnimation !== 'none' || motion.compassAnimation !== 'none') {
     throw new Error('Reduced-motion preference did not disable continuous brand animations: ' + JSON.stringify(motion));
