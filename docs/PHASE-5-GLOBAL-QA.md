@@ -1,6 +1,6 @@
 # Phase 5 — Global Refinement and Quality Assurance
 
-**Status:** Phase 5 complete for the public reference prototype: global browser gates and specialist journeys passed, screenshots were reviewed, and the work was merged into `main`. The final Pages publication check is separate from source verification.
+**Status:** Phase 5 complete and published for the public reference prototype. Global browser gates, visual hierarchy assertions, specialist journeys and screenshot review passed; the accepted visual refinement was merged to `main` as `459fb7bd5c0f5fa45c5874cf26966b8c4fab19e6`. GitHub Pages deployment succeeded in [run 46156305010](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46156305010).
 
 ## Scope
 
@@ -51,8 +51,11 @@ Completing Phase 5 closes the five-phase redesign sequence, not the product qual
 ## Final Phase 5 evidence
 
 - Reference validator: [run 46152397134](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152397134) — passed.
-- Global quality gates: [run 46152397138](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152397138) — passed.
-- Specialist browser journeys and screenshot capture: [run 46152397143](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152397143) — passed.
+- Global quality gates: [run 46156166022](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46156166022) — passed on the exact accepted source; visual hierarchy assertions included.
+- Post-merge main global quality run: [run 46156304983](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46156304983) — launched after merge.
+- Pages deployment from the accepted main commit: [run 46156305010](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46156305010) — succeeded.
+- Specialist browser journeys and screenshot capture: [run 46156166059](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46156166059) — passed on the exact accepted source.
+- Post-merge main specialist browser run: [run 46156304988](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46156304988) — launched after merge.
 - 46 navigable workspace routes visited.
 - 13 viewport widths tested from 320px through 1920px; no document-level horizontal overflow.
 - Keyboard navigation reached the labelled workspace switcher.
