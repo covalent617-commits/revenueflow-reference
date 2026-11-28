@@ -92,3 +92,8 @@ The reference distinguishes the complete product vision from production implemen
 - [Master V2.0 reference blueprint](docs/V2.0-REFERENCE-BLUEPRINT.md)
 - [Reference refinement report](docs/REFERENCE-REFINEMENT-REPORT.md)
 
+## Phase 2 — 27-level product universe
+
+The [27-Level Product Universe](product-universe.html) expands every canonical level into its mandate, capability scope, core records, dependencies, expected outputs and control boundaries. It also maps cross-level journeys and architecture invariants. These are product-direction specifications, not claims of production implementation.
+
+The [Master Product Blueprint](master-blueprint.html) remains the Phase 1 overview.
