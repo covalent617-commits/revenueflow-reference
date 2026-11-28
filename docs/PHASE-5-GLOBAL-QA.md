@@ -1,6 +1,6 @@
 # Phase 5 — Global Refinement and Quality Assurance
 
-**Status:** Global browser quality gates passed; screenshot capture has been refined to wait for transient notifications before final evidence review. Merge and publication verification remain.
+**Status:** Phase 5 complete for the public reference prototype: global browser gates and specialist journeys passed, screenshots were reviewed, and the work was merged into `main`. The final Pages publication check is separate from source verification.
 
 ## Scope
 
@@ -19,7 +19,7 @@ Phase 5 is the cross-product quality pass over the existing 27-level reference e
 
 `scripts/phase5-quality-gates.cjs` visits each navigation route, checks page headings, tests 13 viewport widths (320–1920px), verifies initial keyboard focus, checks reduced-motion behaviour and fails on uncaught browser runtime errors.
 
-The dedicated GitHub Actions workflow runs these gates on the Phase 5 branch, pull requests to main and main pushes. First completed browser-quality run: [run 46152238576](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152238576) passed. It visited 46 navigation routes, checked 13 viewport widths from 320px to 1920px with no document overflow, confirmed keyboard focus on the workspace switcher, verified reduced-motion disables brain and compass animations, and reported zero runtime errors. The existing specialist browser suite also passed: [run 46152238569](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152238569). Screenshot review exposed transient navigation toasts in some captures, so the capture helper now waits for them to clear before taking final screenshots; the refreshed suite must pass before final merge.
+The dedicated GitHub Actions workflow runs these gates on the Phase 5 branch, pull requests to main and main pushes. First completed browser-quality run: [run 46152238576](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152238576) passed. It visited 46 navigation routes, checked 13 viewport widths from 320px to 1920px with no document overflow, confirmed keyboard focus on the workspace switcher, verified reduced-motion disables brain and compass animations, and reported zero runtime errors. The existing specialist browser suite also passed: [run 46152238569](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152238569). Screenshot review exposed transient navigation toasts in some captures, so the capture helper now waits for them to clear before taking final screenshots; the refreshed suite passed on [run 46152397143](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152397143), with the updated screenshot artifact [15266490413](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152397143). The candidate was merged in commit `caa9eb0544f6fdc7f277a1cd15f5af05c68f0a0a`.
 
 ## Completion criteria
 
@@ -34,3 +34,31 @@ The dedicated GitHub Actions workflow runs these gates on the Phase 5 branch, pu
 ## Continuing perfection programme
 
 Completing Phase 5 closes the five-phase redesign sequence, not the product quality journey. A separate **Perfecting All Phases** programme follows, revisiting Levels 1–27 in cross-cutting passes: visual consistency, interaction correctness, accessibility, responsive behaviour, data clarity, navigation, performance, security-language accuracy and end-to-end journey coherence. Findings are prioritised by severity and evidence. No claim of absolute perfection or production readiness is made.
+
+
+## Final Phase 5 evidence
+
+- Reference validator: [run 46152397134](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152397134) — passed.
+- Global quality gates: [run 46152397138](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152397138) — passed.
+- Specialist browser journeys and screenshot capture: [run 46152397143](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46152397143) — passed.
+- 46 navigable workspace routes visited.
+- 13 viewport widths tested from 320px through 1920px; no document-level horizontal overflow.
+- Keyboard navigation reached the labelled workspace switcher.
+- Reduced-motion preference disabled the continuous brain and compass animations.
+- Zero uncaught browser runtime errors.
+- Desktop and mobile dashboard, Leak Radar, CFO, Analytics, Migration, Intelligence, Finance, Documents, Integrations and other specialist screenshots reviewed.
+
+These checks establish quality of the public interactive reference prototype. They do not certify production backend functionality, tenant isolation, live provider integrations, financial execution, OCR, live AI, security, operational recovery or global-scale readiness.
+
+## Perfecting All Phases — next programme
+
+This begins after Phase 5 and is not a new product level. It revisits the canonical 27 levels in repeated cross-cutting passes, preserving the exact Level 1–27 architecture.
+
+1. **Pass A — Product truth and completeness:** reconcile every visible capability, record, state, permission and workflow against the approved 27-level scope; remove contradictions, duplicated concepts and misleading claims.
+2. **Pass B — Visual excellence:** review every workspace for hierarchy, typography, spacing, colour semantics, chart legibility, density, empty/loading/error states and consistency with white-first, colour-rich, navy-anchored identity.
+3. **Pass C — Interaction and journey integrity:** test every button, tab, menu, modal, drawer, form, filter, chart control, import preview and cross-workspace path; eliminate dead ends, accidental actions and inconsistent state.
+4. **Pass D — Accessibility and responsive quality:** keyboard-only journeys, semantic structure, accessible names, focus order, screen-reader behaviour, contrast, zoom, reduced motion, touch targets and narrow/wide layouts.
+5. **Pass E — Performance and resilience:** load behaviour, large tables, long lists, chart density, repeated navigation, browser errors, failure states and graceful recovery.
+6. **Pass F — Evidence and release truth:** rerun automated checks, inspect screenshots, record defects and fixes, distinguish demo from production capability, and require explicit readiness evidence before any production promise.
+
+Every pass covers all 27 levels, with severity-ranked findings, acceptance criteria, regression tests and a final cross-level consistency sweep. The programme continues until the founder accepts the result; there is no defensible claim of absolute perfection.
