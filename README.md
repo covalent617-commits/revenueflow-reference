@@ -86,6 +86,8 @@ The reference distinguishes the complete product vision from production implemen
 ## Documentation
 
 - [Phase 2 — Core Interface & Component Transformation](docs/PHASE-2-CORE-INTERFACE.md)
+
+- [Phase 3 — Specialist Product Experiences](docs/PHASE-3-SPECIALIST-EXPERIENCES.md)
 - [RevenueFlow Visual Design System](docs/VISUAL-DESIGN-SYSTEM.md)
 - [Master V2.0 reference blueprint](docs/V2.0-REFERENCE-BLUEPRINT.md)
 - [Reference refinement report](docs/REFERENCE-REFINEMENT-REPORT.md)
