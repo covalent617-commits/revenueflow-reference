@@ -97,3 +97,9 @@ The reference distinguishes the complete product vision from production implemen
 The [27-Level Product Universe](product-universe.html) expands every canonical level into its mandate, capability scope, core records, dependencies, expected outputs and control boundaries. It also maps cross-level journeys and architecture invariants. These are product-direction specifications, not claims of production implementation.
 
 The [Master Product Blueprint](master-blueprint.html) remains the Phase 1 overview.
+
+## Phase 3 — Enterprise Capabilities & Business Operations
+
+The [Enterprise Capabilities catalogue](enterprise-capabilities.html) translates the broad B2B product direction into customer-operational domains: CRM, sales execution, CPQ/contracts, customer success, marketing, customer finance, project/service delivery, Leak Radar and analytics, document intelligence, work coordination, integrations and executive operations. It defines cross-domain journeys, canonical record ownership, role and permission dimensions, communications, migration stages, native mobile/offline boundaries, integration contracts, outcome metrics and readiness safeguards.
+
+Phase 3 is a product capability specification. Approved direction, planned/target scope, reference-site demonstrations, implementation and production verification are distinct statuses. The catalogue does not claim that every capability, provider connector, native app or workflow is currently implemented or available.
