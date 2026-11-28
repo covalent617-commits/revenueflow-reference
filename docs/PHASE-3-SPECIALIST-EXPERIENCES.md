@@ -1,6 +1,6 @@
 # Phase 3 — Specialist Product Experiences
 
-**Status:** Implemented on the Phase 3 branch; awaiting automated validation, browser acceptance and merge.
+**Status:** Implemented, browser-verified and merged into `main`; Pages deployment verification is the final publication gate.
 
 ## Objective
 
@@ -31,11 +31,14 @@ Carry the approved white-first, colour-rich, navy-anchored visual system into th
 
 This is a reference-site visual transformation. It does not establish production backend capability, live integrations, persistent storage, financial controls, tenant security or live AI. All sample data and preview actions remain illustrative and session-local where applicable.
 
-## Verification gate
+## Verification completed
 
-Before Phase 3 is declared fully complete:
-1. Run the repository's source validation.
-2. Run the Chromium browser smoke/acceptance suite against the exact candidate commit.
-3. Inspect desktop and mobile screenshots for the dashboard and specialist workspaces.
-4. Confirm existing navigation, chart switching, migration dry-run, document review and finance preview interactions remain functional.
-5. Merge only after the required checks pass; then verify Pages deployment separately.
+- Embedded application JavaScript syntax: PASS.
+- Repository navigation/product invariant validation: PASS (workflow run [46148815014](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46148815014)).
+- Chromium browser smoke and acceptance suite: PASS on the exact Phase 3 candidate commit (workflow run [46148815022](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46148815022)).
+- Desktop and mobile screenshots captured; dashboard, Leak Radar, CFO, Migration Centre, Intelligence Hub and Finance workspaces visually reviewed.
+- Added targeted browser journeys for Intelligence Hub account/research views and invoice, expense and commission registers.
+- Corrected chart-axis and finance donut contrast after screenshot review; added a clear empty state for the payment allocation register.
+- Existing navigation, chart switching, migration dry-run, document review, integrations preview and finance preview interactions passed.
+
+The merge and Pages deployment must still be verified separately. These checks validate the reference experience only, not production backend, security, provider integration or data integrity.
