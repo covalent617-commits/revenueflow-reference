@@ -154,9 +154,14 @@ const fs = require('fs');
   await shot('10-account-command-centre');
 
   await go('pricing');
-  await page.waitForFunction(() => document.querySelectorAll('#content .plan-card').length === 4);
-  if (await page.locator('#content .plan-card').count() !== 4) throw new Error('Plans & Usage must show four draft workspace tiers.');
-  if (!(await page.locator('#content').innerText()).includes('Pricing TBD')) throw new Error('Unapproved plan pricing must remain explicitly unset.');
+  await page.locator('#content .p8-plan').first().waitFor({ state: 'visible' });
+  const pricingCards = page.locator('#content .p8-plan');
+  if (await pricingCards.count() !== 4) throw new Error('Plans & Billing must show all four approved workspace tiers.');
+  const pricingText = await page.locator('#content').innerText();
+  for (const expected of ['Growth', '$399 / month', 'Professional', '$1,199 / month', 'Business / Scale', '$2,999 / month', 'Custom / Enterprise', 'From $5,000 / month']) {
+    if (!pricingText.includes(expected)) throw new Error('Plans & Billing is missing expected approved pricing detail: ' + expected);
+  }
+  if (pricingText.includes('Pricing TBD')) throw new Error('Obsolete draft pricing placeholder is still visible.');
   await shot('11-plans-usage');
 
   await go('workflows');
