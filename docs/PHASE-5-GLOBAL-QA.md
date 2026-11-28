@@ -31,6 +31,18 @@ The dedicated GitHub Actions workflow runs these gates on the Phase 5 branch, pu
 6. Any discovered defects are fixed and retested; screenshots are reviewed on desktop and mobile.
 7. The accepted source is merged and the GitHub Pages deployment is confirmed separately.
 
+## Founder-observed visual refinement included in the final Phase 5 pass
+
+The founder identified that the earlier white-first treatment had become too uniformly white and that key text needed slightly more size. The final cross-product refinement restores a richer, colour-led hierarchy without abandoning a light, readable canvas:
+
+- The primary Home operating group receives a warm-red identity; Dashboard, CFO Dashboard, Executive Command Centre and Plans & Usage carry the same primary red family.
+- Plans & Usage receives a clear, high-visibility red navigation treatment.
+- Specialist workspaces retain distinct semantic accents (blue for analytics/forecasting, teal for customer success, cyan for migration/integrations, violet for delivery, amber for finance).
+- Heading, card, KPI, table, control and navigation typography is increased modestly; mobile touch targets and heading/card spacing are improved.
+- The result is white/light as a canvas, not a white-only visual system: colour is used in navigation, page headers, KPI surfaces, chart controls, status semantics and workspace accents.
+
+The updated dashboard, CFO, Plans & Usage, mobile dashboard and specialist workspace screenshots were reviewed from artifact [15267328234](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46155932010). The new visual assertions run as part of the global route suite.
+
 ## Continuing perfection programme
 
 Completing Phase 5 closes the five-phase redesign sequence, not the product quality journey. A separate **Perfecting All Phases** programme follows, revisiting Levels 1–27 in cross-cutting passes: visual consistency, interaction correctness, accessibility, responsive behaviour, data clarity, navigation, performance, security-language accuracy and end-to-end journey coherence. Findings are prioritised by severity and evidence. No claim of absolute perfection or production readiness is made.
