@@ -36,6 +36,27 @@ const { chromium } = require('playwright');
     await page.locator('#content h1').first().waitFor();
     const heading = (await page.locator('#content h1').first().innerText()).trim();
     if (!heading) throw new Error('Workspace "' + route + '" rendered without a visible page heading.');
+    if (['dashboard', 'cfo', 'pricing'].includes(route)) {
+      const visualIdentity = await page.evaluate(() => {
+        const heading = document.querySelector('#content .heading h1');
+        const header = document.querySelector('#content .heading');
+        const primaryGroup = document.querySelector('.sidebar #nav>.navgroup:first-child');
+        const active = document.querySelector('.sidebar #nav .navbtn.active');
+        return {
+          headingSize: heading ? parseFloat(getComputedStyle(heading).fontSize) : 0,
+          headerAccent: header ? getComputedStyle(header).borderLeftColor : '',
+          headerTreatment: header ? getComputedStyle(header).backgroundImage : '',
+          primaryGroupTreatment: primaryGroup ? getComputedStyle(primaryGroup).backgroundImage : '',
+          activeNav: active ? getComputedStyle(active).backgroundColor : ''
+        };
+      });
+      if (visualIdentity.headingSize < 28 ||
+          !visualIdentity.headerTreatment.includes('gradient') ||
+          !visualIdentity.primaryGroupTreatment.includes('gradient') ||
+          !visualIdentity.headerAccent.includes('200, 61, 74')) {
+        throw new Error('Primary workspace visual hierarchy regression on "' + route + '": ' + JSON.stringify(visualIdentity));
+      }
+    }
     const routeWidths = [];
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
