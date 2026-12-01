@@ -53,7 +53,7 @@ const { chromium } = require('playwright');
       if (visualIdentity.headingSize < 28 ||
           !visualIdentity.headerTreatment.includes('gradient') ||
           !visualIdentity.primaryGroupTreatment.includes('gradient') ||
-          !visualIdentity.headerAccent.includes('200, 61, 74')) {
+          !visualIdentity.headerAccent.includes('36, 94, 219')) {
         throw new Error('Primary workspace visual hierarchy regression on "' + route + '": ' + JSON.stringify(visualIdentity));
       }
     }
