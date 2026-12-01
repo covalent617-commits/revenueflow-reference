@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 
-const routes = ['dashboard', 'cfo', 'leak-radar', 'analytics', 'migration', 'integrations', 'intelligence', 'settings'];
+const routes = ['dashboard', 'cfo', 'leak', 'analytics', 'imports', 'integrations', 'intelligence', 'settings'];
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
