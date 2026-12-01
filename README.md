@@ -83,12 +83,26 @@ All business data is illustrative. Local demo changes are held in the browser se
 
 The reference distinguishes the complete product vision from production implementation. Backend enforcement, tenant isolation, provider integrations, auditability, data retention, document security, legal validation and operational reliability remain implementation requirements.
 
+## Six-phase visual transformation
+
+The public reference presents the six phases as one continuous design and verification programme. These are transformation stages, not six separate products or websites.
+
+1. **Phase 1 — Design foundation:** approved white-first, colour-rich, navy-anchored design system, semantic tokens, typography, spacing, accessibility and motion rules. [Design system](docs/VISUAL-DESIGN-SYSTEM.md)
+2. **Phase 2 — Shared interface:** application shell, navigation, reusable controls, cards, tables, overlays and responsive foundations. [Phase 2 record](docs/PHASE-2-CORE-INTERFACE.md)
+3. **Phase 3 — Specialist experiences:** Dashboard, Leak Radar, Migration Centre, Integrations, Finance, Analytics, Intelligence and other product workspaces. [Phase 3 record](docs/PHASE-3-SPECIALIST-EXPERIENCES.md)
+4. **Phase 4 — Motion and interaction:** dual-motion compass loader, persistent Intelligence brain control, reduced-motion behaviour and purposeful interaction feedback. [Phase 4 record](docs/PHASE-4-MOTION-INTERACTION.md)
+5. **Phase 5 — Global refinement:** cross-workspace route, responsive, keyboard, runtime and screenshot quality gates. [Phase 5 record](docs/PHASE-5-GLOBAL-QA.md)
+6. **Phase 6 — Finish, performance and independent verification:** final accessibility, contrast, performance, responsive, browser and publication acceptance. [Phase 6 acceptance record](docs/PHASE-6-FINAL-ACCEPTANCE.md)
+
+Phase 6 remains open until its evidence is recorded and the exact accepted main commit is confirmed deployed. A green deployment alone does not prove accessibility or product readiness.
+
 ## Documentation
 
+- [Phase 1 — Visual Design System](docs/VISUAL-DESIGN-SYSTEM.md)
 - [Phase 2 — Core Interface & Component Transformation](docs/PHASE-2-CORE-INTERFACE.md)
-
 - [Phase 3 — Specialist Product Experiences](docs/PHASE-3-SPECIALIST-EXPERIENCES.md)
 - [Phase 4 — Motion and Interaction Experience](docs/PHASE-4-MOTION-INTERACTION.md)
-- [RevenueFlow Visual Design System](docs/VISUAL-DESIGN-SYSTEM.md)
+- [Phase 5 — Global Refinement and Quality Assurance](docs/PHASE-5-GLOBAL-QA.md)
+- [Phase 6 — Finish, Performance and Independent Verification](docs/PHASE-6-FINAL-ACCEPTANCE.md)
 - [Master V2.0 reference blueprint](docs/V2.0-REFERENCE-BLUEPRINT.md)
 - [Reference refinement report](docs/REFERENCE-REFINEMENT-REPORT.md)
