@@ -60,6 +60,12 @@ No replacement website or second public destination is part of this programme.
 | Pages deployment | Must match the accepted main SHA | Pending |
 | Post-deployment inspection | Must use the existing public URL | Pending |
 
+### Latest remediation record — 1 December 2026
+
+- The first automated WCAG 2.2 AA route audit reported contrast failures in the navigation group labels (`#7a8698` on white) and RevenueFlow Intelligence source labels (`#8fc7e9` on a very light surface).
+- Both text colours were darkened in the published `index.html` on commit `9b3db607d3811f9f31925f7b2d2cd47e702fe146`.
+- The validation workflow passed on that commit. The Phase 6 accessibility/performance rerun and Pages deployment were still in progress when this record was updated.
+- This remediation is not recorded as an accessibility pass until the new audit completes successfully. Manual keyboard, screen-reader and visual review remain separate acceptance items.
 ## Completion rule
 
 Phase 6 can be closed only after the evidence table is updated with actual workflow run IDs, commit SHA, measured accessibility/performance findings, screenshot review and a successful deployment of that same commit.
