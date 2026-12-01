@@ -1,0 +1,42 @@
+name: Phase 6 accessibility and performance audit
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase6-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  accessibility-performance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright and axe-core
+        run: npm install --no-save playwright axe-core
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Serve reference site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/revenueflow-phase6-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/revenueflow-phase6-server.log
+          exit 1
+      - name: Run WCAG accessibility and performance audit
+        run: node scripts/phase6-accessibility-performance.cjs
+      - name: Upload audit source and run summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase6-accessibility-performance-audit
+          path: scripts/phase6-accessibility-performance.cjs
+          retention-days: 14
