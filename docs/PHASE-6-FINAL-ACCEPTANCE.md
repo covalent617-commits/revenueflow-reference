@@ -66,6 +66,22 @@ No replacement website or second public destination is part of this programme.
 - Both text colours were darkened in the published `index.html` on commit `9b3db607d3811f9f31925f7b2d2cd47e702fe146`.
 - The validation workflow passed on that commit. The Phase 6 accessibility/performance rerun and Pages deployment were still in progress when this record was updated.
 - This remediation is not recorded as an accessibility pass until the new audit completes successfully. Manual keyboard, screen-reader and visual review remain separate acceptance items.
+### Latest release and remediation record — 1 December 2026
+
+Accepted release candidate: `f3eb9a7e09e553a3d426e555af868e90468b5e3a`.
+
+- Source/navigation validation: workflow run [46674712168](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46674712168) passed on this commit.
+- GitHub Pages deployment: workflow run [46674712396](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46674712396) succeeded on this commit. The existing public URL remains the deployment destination.
+- Phase 5 global quality gate: run [46674712357](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46674712357) was still running when this record was updated.
+- Browser smoke and screenshot suite: run [46674712438](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46674712438) was still running when this record was updated.
+- Phase 6 axe accessibility/performance audit: run [46674712406](https://github.com/covalent617-commits/revenueflow-reference/actions/runs/46674712406) was still running when this record was updated.
+- Remediated invalid `aria-expanded` usage on the global search field by defining it as a combobox with a listbox relationship.
+- Added tab semantics, controlled-panel relationships and roving tab focus to the Intelligence Hub tab strip.
+- Updated workspace and profile accessible names so they include the visible labels and remain synchronised when the active workspace changes.
+- Corrected the Pages artifact naming so the upload and deploy actions both use the canonical `github-pages` artifact name.
+
+The successful deployment proves that this release candidate was published through the existing Pages workflow. It does not close Phase 6: the in-progress browser/accessibility evidence and the remaining manual review items must still be recorded.
+
 ## Completion rule
 
 Phase 6 can be closed only after the evidence table is updated with actual workflow run IDs, commit SHA, measured accessibility/performance findings, screenshot review and a successful deployment of that same commit.
