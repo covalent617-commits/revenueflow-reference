@@ -201,6 +201,29 @@ def main() -> None:
             p4_mobile_overflow = mobile.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
             assert not p4_mobile_overflow, "Phase 4 workbench has horizontal overflow at 390px"
 
+
+            # Phase 5: premium finish, motion preferences and accessible controls.
+            assert page.locator("#rfTopBrain").get_attribute("aria-label") == "Open RevenueFlow Intelligence"
+            assert page.locator("#rfCompassLoader").count() in (0, 1)
+            page.emulate_media(reduced_motion="reduce")
+            reduced = page.evaluate("""() => {
+              const brain = getComputedStyle(document.querySelector('.rf-brain-glyph')).animationName;
+              const ring = document.querySelector('.rf-compass-loader__ring');
+              return { brain, ring: ring ? getComputedStyle(ring).animationName : 'not-present' };
+            }""")
+            assert reduced["brain"] == "none", f"Brain motion ignores reduced-motion preference: {reduced}"
+            assert reduced["ring"] in ("none", "not-present"), f"Compass motion ignores reduced-motion preference: {reduced}"
+            page.emulate_media(reduced_motion="no-preference")
+            page.locator("#rfTopBrain").focus()
+            focus_visible = page.locator("#rfTopBrain").evaluate("(el) => getComputedStyle(el).outlineStyle !== 'none'")
+            assert focus_visible, "Intelligence control lacks a visible keyboard focus outline"
+            assert page.locator("#mainContent").get_attribute("tabindex") == "-1"
+            contrast_tokens = page.evaluate("""() => {
+              const s=getComputedStyle(document.documentElement);
+              return ['--rf-color-canvas','--rf-color-surface','--rf-color-text','--rf-color-text-secondary','--rf-color-focus'].every(k=>s.getPropertyValue(k).trim().length>0);
+            }""")
+            assert contrast_tokens, "Required semantic visual tokens are missing"
+
             assert not errors, "Browser page errors: " + json.dumps(errors)
             browser.close()
     finally:
@@ -211,6 +234,7 @@ def main() -> None:
     print("PASS: Phase 2 shell landmarks, active navigation, collapse persistence, profile/notification overlays and mobile drawer")
     print("PASS: Phase 3 Executive Command, Leak Radar domain tabs and Intelligence signal/reasoning surfaces")
     print("PASS: Phase 4 lifecycle navigation, visible-record search, status filtering, clear-filter, CRM workspace coverage and mobile overflow check")
+    print("PASS: Phase 5 compass/Intelligence controls, reduced-motion, keyboard focus and semantic token smoke checks")
     print("PASS: Dashboard render and 390px mobile horizontal-overflow check")
     print("Screenshots written to artifacts/five-phase-consolidated/")
 
