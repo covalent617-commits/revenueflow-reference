@@ -1114,7 +1114,8 @@ Sarah</textarea></label><label>Attachments<input class="field" type="file" multi
 <div class="assistantmobile"><button data-action="assistant-mobile" aria-label="Open AI assistant"><span class="brain-mobile">🧠</span></button></div>
 <div class="chart-tooltip" id="chartTooltip" role="status" aria-live="polite"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s);
+const $=s=>[...document.querySelectorAll(s)];
 const rfLoader=$('#rfCompassLoader');if(rfLoader){const hideRfLoader=()=>{rfLoader.classList.add('is-hidden');window.setTimeout(()=>rfLoader.remove(),350)};if(document.readyState==='complete')hideRfLoader();else window.addEventListener('load',hideRfLoader,{once:true});window.setTimeout(hideRfLoader,2200)};
 const appearanceDefaults={font:'inter',scale:'1',theme:'light'};let appearancePrefs={...appearanceDefaults};
 function resolvedTheme(){if(appearancePrefs.theme==='system')return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';return appearancePrefs.theme;}
