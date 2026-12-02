@@ -148,6 +148,29 @@ def main() -> None:
             mobile.wait_for_timeout(250)
             mobile.screenshot(path=str(ARTIFACTS / "dark-mobile.png"), full_page=True)
 
+            # Phase 3: Executive Command, Leak Radar and RevenueFlow Intelligence.
+            page.goto(f"{base_url}/#dashboard", wait_until="domcontentloaded")
+            page.wait_for_selector(".rf-command-strip", timeout=15000)
+            assert page.locator(".rf-command-metrics a").count() == 4
+            assert page.locator(".rf-command-footer").inner_text().strip()
+
+            page.locator('.navbtn[data-page="leak"]').click()
+            page.wait_for_selector(".rf-leak-command", timeout=15000)
+            assert page.locator(".rf-leak-steps > div").count() == 4
+            assert page.locator(".tabs [data-leaktab]").count() == 3
+            page.locator('[data-leaktab="Customer Intelligence"]').click()
+            assert "Customer health" in page.locator("#content").inner_text()
+            page.locator('[data-leaktab="Process Intelligence"]').click()
+            assert "Process intelligence signals" in page.locator("#content").inner_text()
+            page.locator('[data-leaktab="Sales Intelligence"]').click()
+
+            page.locator('.navbtn[data-page="intelligence"]').click()
+            page.wait_for_selector(".rf-intelligence-brief", timeout=15000)
+            assert page.locator(".rf-intel-signal-grid article").count() == 3
+            page.locator('[data-action="intel-tab"][data-tab="reasoning"]').click()
+            assert "Reasoning Studio" in page.locator("#content").inner_text()
+            page.locator('[data-action="intel-tab"][data-tab="overview"]').click()
+
             assert not errors, "Browser page errors: " + json.dumps(errors)
             browser.close()
     finally:
@@ -156,6 +179,7 @@ def main() -> None:
 
     print("PASS: Light, Dark and System theme preference, persistence and system-change behaviour")
     print("PASS: Phase 2 shell landmarks, active navigation, collapse persistence, profile/notification overlays and mobile drawer")
+    print("PASS: Phase 3 Executive Command, Leak Radar domain tabs and Intelligence signal/reasoning surfaces")
     print("PASS: Dashboard render and 390px mobile horizontal-overflow check")
     print("Screenshots written to artifacts/five-phase-consolidated/")
 
