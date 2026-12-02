@@ -1,0 +1,127 @@
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import tempfile
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+ARTIFACTS = ROOT / "artifacts" / "phase1"
+ARTIFACTS.mkdir(parents=True, exist_ok=True)
+
+
+def check_inline_javascript() -> None:
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", html, re.DOTALL | re.IGNORECASE)
+    inline = [script for script in scripts if script.strip()]
+    if not inline:
+        raise AssertionError("No inline JavaScript blocks found")
+    for index, script in enumerate(inline, start=1):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:
+            handle.write(script)
+            path = Path(handle.name)
+        try:
+            subprocess.run(["node", "--check", str(path)], check=True, capture_output=True, text=True)
+        finally:
+            path.unlink(missing_ok=True)
+    print(f"PASS: JavaScript syntax checked in {len(inline)} inline script block(s)")
+
+
+def main() -> None:
+    check_inline_javascript()
+    errors: list[str] = []
+
+    class QuietHandler(SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(ROOT), **kwargs)
+
+        def log_message(self, format, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base_url = f"http://127.0.0.1:{server.server_port}"
+
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+            page.on("pageerror", lambda error: errors.append(str(error)))
+
+            page.goto(f"{base_url}/#settings", wait_until="domcontentloaded")
+            page.wait_for_selector("#appearanceTheme", timeout=15000)
+
+            page.select_option("#appearanceTheme", "dark")
+            page.wait_for_function("document.documentElement.dataset.theme === 'dark'")
+            saved = page.evaluate("JSON.parse(localStorage.getItem('revenueflow-appearance'))")
+            assert saved["theme"] == "dark", f"Dark preference not persisted: {saved}"
+
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_selector("#appearanceTheme", timeout=15000)
+            assert page.locator("html").get_attribute("data-theme") == "dark", "Dark preference did not survive reload"
+
+            page.select_option("#appearanceTheme", "system")
+            page.emulate_media(color_scheme="dark")
+            page.wait_for_function("document.documentElement.dataset.theme === 'dark'")
+            page.emulate_media(color_scheme="light")
+            page.wait_for_function("document.documentElement.dataset.theme === 'light'")
+
+            page.select_option("#appearanceTheme", "light")
+            page.wait_for_function("document.documentElement.dataset.theme === 'light'")
+            light_saved = page.evaluate("JSON.parse(localStorage.getItem('revenueflow-appearance'))")
+            assert light_saved["theme"] == "light", f"Light preference not persisted: {light_saved}"
+
+            page.goto(f"{base_url}/#dashboard", wait_until="domcontentloaded")
+            page.wait_for_selector("#content", timeout=15000)
+            page.wait_for_timeout(500)
+            assert page.locator("#content").inner_text().strip(), "Dashboard content did not render"
+            page.screenshot(path=str(ARTIFACTS / "phase1-light-desktop.png"), full_page=True)
+
+            page.evaluate("""() => {
+              const p = JSON.parse(localStorage.getItem('revenueflow-appearance') || '{}');
+              p.theme = 'dark';
+              localStorage.setItem('revenueflow-appearance', JSON.stringify(p));
+              document.documentElement.dataset.themePreference = 'dark';
+              document.documentElement.dataset.theme = 'dark';
+            }""")
+            page.wait_for_timeout(250)
+            page.screenshot(path=str(ARTIFACTS / "phase1-dark-desktop.png"), full_page=True)
+
+            mobile = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+            mobile.on("pageerror", lambda error: errors.append(str(error)))
+            mobile.goto(f"{base_url}/#dashboard", wait_until="domcontentloaded")
+            mobile.wait_for_selector("#content", timeout=15000)
+            mobile.wait_for_timeout(500)
+            mobile.screenshot(path=str(ARTIFACTS / "phase1-light-mobile.png"), full_page=True)
+            overflow = mobile.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+            assert not overflow, "Dashboard has horizontal page overflow at 390px"
+
+            mobile.evaluate("""() => {
+              const p = JSON.parse(localStorage.getItem('revenueflow-appearance') || '{}');
+              p.theme = 'dark';
+              localStorage.setItem('revenueflow-appearance', JSON.stringify(p));
+              document.documentElement.dataset.themePreference = 'dark';
+              document.documentElement.dataset.theme = 'dark';
+            }""")
+            mobile.wait_for_timeout(250)
+            mobile.screenshot(path=str(ARTIFACTS / "phase1-dark-mobile.png"), full_page=True)
+
+            assert not errors, "Browser page errors: " + json.dumps(errors)
+            browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    print("PASS: Light, Dark and System theme preference, persistence and system-change behaviour")
+    print("PASS: Dashboard render and 390px mobile horizontal-overflow check")
+    print("Screenshots written to artifacts/phase1/")
+
+
+if __name__ == "__main__":
+    main()
