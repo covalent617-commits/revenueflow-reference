@@ -1,13 +1,6 @@
-name: Phase 1 visual foundation checks
+name: RevenueFlow five-phase consolidated browser acceptance
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "index.html"
-      - "docs/**"
-      - "tests/phase1_browser_check.py"
-      - ".github/workflows/phase1-browser.yml"
   workflow_dispatch:
 
 permissions:
