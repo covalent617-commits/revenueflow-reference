@@ -17,7 +17,7 @@ ARTIFACTS.mkdir(parents=True, exist_ok=True)
 
 def check_inline_javascript() -> None:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", html, re.DOTALL | re.IGNORECASE)
+    scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", html, re.DOTALL | re.IGNORECASE)
     inline = [script for script in scripts if script.strip()]
     if not inline:
         raise AssertionError("No inline JavaScript blocks found")
