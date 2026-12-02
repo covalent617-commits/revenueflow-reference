@@ -6,7 +6,12 @@ const { chromium } = require('playwright');
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
-  await page.locator('#content h1').first().waitFor();
+  await page.locator('#content').waitFor({ state: 'attached' });
+  await page.waitForTimeout(500);
+  if (!(await page.locator('#content h1').first().isVisible().catch(() => false))) {
+    const diagnostic = await page.evaluate(() => ({ hash: location.hash, content: document.querySelector('#content')?.innerText?.slice(0, 1200), body: document.body.innerText.slice(0, 1600) }));
+    throw new Error('Initial workspace did not render a visible H1. Runtime errors: ' + JSON.stringify(errors) + '; DOM: ' + JSON.stringify(diagnostic));
+  }
 
   const assistant = page.locator('#assistant');
   const initialAssistantDisplay = await assistant.evaluate(node => getComputedStyle(node).display);
