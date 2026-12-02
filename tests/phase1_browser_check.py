@@ -79,6 +79,35 @@ def main() -> None:
 
             page.goto(f"{base_url}/#dashboard", wait_until="domcontentloaded")
             page.wait_for_selector("#content", timeout=15000)
+
+            # Phase 2: shared shell, navigation, overlays and persistence.
+            assert page.locator(".rf-skip-link").get_attribute("href") == "#mainContent"
+            assert page.locator("#nav").get_attribute("aria-label") == "Primary navigation"
+            assert page.locator("#mainContent").count() == 1
+            page.locator('.navbtn[data-page="leads"]').click()
+            assert page.locator('.navbtn[data-page="leads"]').get_attribute("aria-current") == "page"
+
+            page.locator("#sidebarToggle").click()
+            assert page.locator(".app").evaluate("(el) => el.classList.contains('sidebar-collapsed')")
+            assert page.evaluate("localStorage.getItem('revenueflow-sidebar-collapsed')") == "true"
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_selector("#content", timeout=15000)
+            assert page.locator(".app").evaluate("(el) => el.classList.contains('sidebar-collapsed')")
+
+            page.locator("#profileToggle").click()
+            assert page.locator("#profileToggle").get_attribute("aria-expanded") == "true"
+            page.keyboard.press("Escape")
+            assert page.locator("#profileToggle").get_attribute("aria-expanded") == "false"
+
+            page.locator("#notificationToggle").click()
+            assert page.locator("#notificationToggle").get_attribute("aria-expanded") == "true"
+            page.keyboard.press("Escape")
+            assert page.locator("#notificationToggle").get_attribute("aria-expanded") == "false"
+
+            page.locator("#sidebarToggle").click()
+            assert not page.locator(".app").evaluate("(el) => el.classList.contains('sidebar-collapsed')")
+            page.evaluate("localStorage.removeItem('revenueflow-sidebar-collapsed')")
+
             page.wait_for_timeout(500)
             assert page.locator("#content").inner_text().strip(), "Dashboard content did not render"
             page.screenshot(path=str(ARTIFACTS / "phase1-light-desktop.png"), full_page=True)
@@ -97,6 +126,13 @@ def main() -> None:
             mobile.on("pageerror", lambda error: errors.append(str(error)))
             mobile.goto(f"{base_url}/#dashboard", wait_until="domcontentloaded")
             mobile.wait_for_selector("#content", timeout=15000)
+            mobile.locator("#mobileNavTrigger").click()
+            assert mobile.locator(".sidebar").evaluate("(el) => el.classList.contains('mobile-open')")
+            assert mobile.locator("#mobileNavTrigger").get_attribute("aria-expanded") == "true"
+            mobile.locator('.sidebar .navbtn[data-page="leads"]').click()
+            assert mobile.locator('.navbtn[data-page="leads"]').get_attribute("aria-current") == "page"
+            assert not mobile.locator(".sidebar").evaluate("(el) => el.classList.contains('mobile-open')")
+
             mobile.wait_for_timeout(500)
             mobile.screenshot(path=str(ARTIFACTS / "phase1-light-mobile.png"), full_page=True)
             overflow = mobile.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
@@ -119,6 +155,7 @@ def main() -> None:
         server.server_close()
 
     print("PASS: Light, Dark and System theme preference, persistence and system-change behaviour")
+    print("PASS: Phase 2 shell landmarks, active navigation, collapse persistence, profile/notification overlays and mobile drawer")
     print("PASS: Dashboard render and 390px mobile horizontal-overflow check")
     print("Screenshots written to artifacts/phase1/")
 
