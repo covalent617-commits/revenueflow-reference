@@ -1,0 +1,45 @@
+name: Phase 1 visual foundation checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "docs/**"
+      - "tests/phase1_browser_check.py"
+      - ".github/workflows/phase1-browser.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  phase1-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install browser test dependency
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run Phase 1 syntax and browser acceptance checks
+        run: python tests/phase1_browser_check.py
+      - name: Upload Light/Dark screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revenueflow-phase1-theme-screenshots
+          path: artifacts/phase1/
+          if-no-files-found: warn
+          retention-days: 14
