@@ -1046,9 +1046,34 @@ html[data-theme=dark] .rf-command-strip,html[data-theme=dark] .rf-intelligence-b
 .rf-p4-empty{display:none;padding:18px;text-align:center;color:var(--rf-color-text-muted);font-size:10px}
 @media(max-width:850px){.rf-p4-workbench{grid-template-columns:1fr}.rf-p4-controls input,.rf-p4-controls select{min-width:0}}
 @media(max-width:520px){.rf-p4-lifecycle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rf-p4-lifecycle a{justify-content:center}}
+
+/* Phase 5 — premium motion, loading and responsive finish */
+.rf-compass-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--rf-color-canvas);color:var(--rf-color-text);opacity:1;visibility:visible;transition:opacity .28s ease,visibility .28s ease}
+.rf-compass-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.rf-compass-loader__panel{display:grid;justify-items:center;gap:14px;padding:26px 34px;border:1px solid var(--rf-color-border);border-radius:18px;background:var(--rf-color-surface);box-shadow:var(--rf-shadow-lg)}
+.rf-compass-loader__mark{position:relative;width:62px;height:62px;display:grid;place-items:center;border:1px solid var(--rf-color-border-strong);border-radius:50%;background:radial-gradient(circle,var(--rf-color-surface-raised),var(--rf-color-surface-muted));}
+.rf-compass-loader__ring{position:absolute;inset:5px;border:2px solid transparent;border-top-color:var(--rf-accent-blue);border-bottom-color:var(--rf-accent-cyan);border-radius:50%;animation:rf-compass-spin 1.7s linear infinite}
+.rf-compass-loader__axis{position:absolute;inset:-4px;border:1px solid var(--rf-color-border-strong);border-radius:50%;transform:rotateX(65deg) rotateZ(0deg);animation:rf-compass-orbit 2.8s linear infinite}
+.rf-compass-loader__needle{font-size:24px;color:var(--rf-accent-blue);line-height:1;transform-origin:50% 55%;animation:rf-compass-needle 2.4s ease-in-out infinite}
+.rf-compass-loader__label{font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--rf-color-text-secondary)}
+.rf-top-brain{position:relative;overflow:visible;transition:transform .2s ease,color .2s ease}
+.rf-top-brain:hover{transform:translateY(-1px)}
+.rf-brain-glyph{display:inline-block;transform-origin:50% 50%;animation:rf-brain-orbit 8s linear infinite}
+.rf-top-brain:focus-visible{outline:2px solid var(--rf-color-focus);outline-offset:4px}
+.rf-premium-motion .btn,.rf-premium-motion .navbtn,.rf-premium-motion .card{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.rf-premium-motion .btn:not(:disabled):active{transform:translateY(1px)}
+.rf-premium-motion .card:hover{border-color:var(--rf-color-border-strong)}
+@keyframes rf-compass-spin{to{transform:rotate(360deg)}}
+@keyframes rf-compass-orbit{to{transform:rotateX(65deg) rotateZ(360deg)}}
+@keyframes rf-compass-needle{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes rf-brain-orbit{to{transform:rotateY(360deg) rotateZ(8deg)}}
+@media(prefers-reduced-motion:reduce){.rf-compass-loader__ring,.rf-compass-loader__axis,.rf-compass-loader__needle,.rf-brain-glyph{animation:none!important}.rf-compass-loader{transition:none!important}.rf-premium-motion .btn,.rf-premium-motion .navbtn,.rf-premium-motion .card{transition:none!important}}
+@media(max-width:600px){.rf-compass-loader__panel{padding:22px 26px}.rf-compass-loader__mark{width:54px;height:54px}}
 </style>
 </head>
-<body>
+<body class="rf-premium-motion">
+<div class="rf-compass-loader" id="rfCompassLoader" role="status" aria-live="polite" aria-label="Loading RevenueFlow"><div class="rf-compass-loader__panel"><div class="rf-compass-loader__mark" aria-hidden="true"><span class="rf-compass-loader__ring"></span><span class="rf-compass-loader__axis"></span><span class="rf-compass-loader__needle">✦</span></div><span class="rf-compass-loader__label">RevenueFlow</span></div></div>
+
 <a class="rf-skip-link" href="#mainContent">Skip to main content</a>
 <div class="rf-compass-loader" id="rfCompassLoader" role="status" aria-live="polite" aria-label="Loading RevenueFlow"><div class="rf-loader-content"><div class="rf-compass" aria-hidden="true"><span class="rf-compass-ring"></span><span class="rf-compass-orbit"></span><span class="rf-compass-needle"><i class="rf-compass-center"></i></span></div><span>RevenueFlow</span><span class="rf-loader-caption">Preparing your workspace</span></div></div>
 <div class="app"><button class="mobile-nav-backdrop" id="mobileNavBackdrop" type="button" aria-label="Close navigation"></button>
@@ -1089,6 +1114,7 @@ Sarah</textarea></label><label>Attachments<input class="field" type="file" multi
 <div class="assistantmobile"><button data-action="assistant-mobile" aria-label="Open AI assistant"><span class="brain-mobile">🧠</span></button></div>
 <div class="chart-tooltip" id="chartTooltip" role="status" aria-live="polite"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+const rfLoader=$('#rfCompassLoader');if(rfLoader){const hideRfLoader=()=>{rfLoader.classList.add('is-hidden');window.setTimeout(()=>rfLoader.remove(),350)};if(document.readyState==='complete')hideRfLoader();else window.addEventListener('load',hideRfLoader,{once:true});window.setTimeout(hideRfLoader,2200)};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const appearanceDefaults={font:'inter',scale:'1',theme:'light'};let appearancePrefs={...appearanceDefaults};
 function resolvedTheme(){if(appearancePrefs.theme==='system')return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';return appearancePrefs.theme;}
