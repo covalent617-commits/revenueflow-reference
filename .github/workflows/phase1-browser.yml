@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 jobs:
-  phase1-browser:
+  consolidated-browser-acceptance:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -26,13 +26,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-      - name: Run Phase 1 syntax and browser acceptance checks
+      - name: Run consolidated Phase 1–5 syntax and browser acceptance checks
         run: python tests/phase1_browser_check.py
-      - name: Upload Light/Dark screenshots
+      - name: Upload consolidated Light/Dark screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: revenueflow-phase1-theme-screenshots
+          name: revenueflow-consolidated-theme-screenshots
           path: artifacts/phase1/
           if-no-files-found: warn
           retention-days: 14
