@@ -2,7 +2,7 @@
 **Date:** 28 November 2026  
 **Design foundation:** [Visual Design System](VISUAL-DESIGN-SYSTEM.md)  
 **Scope:** Shared application shell and reusable interface components  
-**Status:** Merged into `main` and deployed to GitHub Pages on 28 November 2026. Source validation and pre-merge Chromium browser acceptance passed; desktop and mobile screenshots reviewed.
+**Historical record:** This document describes the earlier 28 November 2026 shared-interface delivery and its white-first visual direction. It is not the status record for Phase 2 of the Founder-approved five-phase programme dated 2 December 2026. See [Phase 2 — Application Shell and Shared Interface](PHASE-2-SHELL-REFINEMENT.md) for the current implementation. Historical completion evidence below is retained for traceability.
 
 ## Objective
 
