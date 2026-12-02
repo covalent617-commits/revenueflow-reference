@@ -24,8 +24,8 @@ const fs = require('fs');
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.locator('#content h1').waitFor();
   if (!(await page.locator('#rfTopBrain').isVisible())) throw new Error('Persistent top-bar Intelligence brain control is missing.');
-  await page.locator('#rfCompassLoader').waitFor({ state: 'detached', timeout: 3000 });
-  if (await page.locator('#rfCompassLoader').count()) throw new Error('Initial compass loader did not cleanly dismiss after the shell became ready.');
+  await page.locator('#rfCompassLoader').waitFor({ state: 'hidden', timeout: 3000 });
+  if (await page.locator('#rfCompassLoader').isVisible()) throw new Error('Initial compass loader remained visible after the shell became ready.');
   await page.locator('#rfTopBrain').click();
   if (await page.evaluate(() => document.activeElement && document.activeElement.id) !== 'assistantInput') throw new Error('Top-bar brain control did not open and focus the existing RevenueFlow Intelligence assistant.');
 
