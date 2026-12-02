@@ -93,13 +93,14 @@ The Founder-approved five-phase programme dated 2 December 2026 governs the next
 4. **Phase 4 — Core CRM screens and workflows:** customers, contacts, leads, opportunities, pipeline, finance, tasks, automation, settings and integrations.
 5. **Phase 5 — Premium polish, responsive refinement and release verification:** motion, accessibility, responsive/browser checks, performance, product-claim review and Founder acceptance.
 
-See the [Five-Phase Transformation Plan](docs/FIVE-PHASE-TRANSFORMATION.md) for scope and phase gates. Phases 1 and 2 have implementation-complete status on the transformation branch. Per Founder direction, consolidated browser, screenshot, accessibility and regression verification will take place after all five phases are implemented. Neither phase is merged or deployed. Historical November phase records are retained and must be reconciled, not repeated blindly.
+See the [Five-Phase Transformation Plan](docs/FIVE-PHASE-TRANSFORMATION.md) for scope and phase gates. Phases 1, 2 and 3 have implementation-complete status on the transformation branch. Per Founder direction, consolidated browser, screenshot, accessibility and regression verification will take place after all five phases are implemented. Neither phase is merged or deployed. Historical November phase records are retained and must be reconciled, not repeated blindly.
 
 ## Documentation
 
 - [Five-Phase Reference Transformation](docs/FIVE-PHASE-TRANSFORMATION.md)
 - [Phase 1 — Design Foundation and Acceptance](docs/PHASE-1-FOUNDATION.md)
 - [Phase 2 — Application Shell and Shared Interface](docs/PHASE-2-SHELL-REFINEMENT.md)
+- [Phase 3 — Dashboards, Leak Radar and Intelligence](docs/PHASE-3-DASHBOARDS-LEAK-RADAR-INTELLIGENCE.md)
 - [RevenueFlow Visual Design System](docs/VISUAL-DESIGN-SYSTEM.md)
 - [Phase 2 — Core Interface & Component Transformation](docs/PHASE-2-CORE-INTERFACE.md)
 - [Historical November Phase 3 — Specialist Product Experiences](docs/PHASE-3-SPECIALIST-EXPERIENCES.md)
