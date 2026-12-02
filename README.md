@@ -88,17 +88,18 @@ The reference distinguishes the complete product vision from production implemen
 The Founder-approved five-phase programme dated 2 December 2026 governs the next reference-site transformation. It replaces the earlier six-stage summary while retaining the older phase records as historical evidence. This is one continuous programme, not five separate websites.
 
 1. **Phase 1 — Design foundation and visual language:** current Ink Navy / Revenue Blue / Signal Cyan tokens, Light/Dark/System preference, typography, spacing, semantic status/chart palettes and accessibility foundations. [Phase 1 implementation and acceptance](docs/PHASE-1-FOUNDATION.md)
-2. **Phase 2 — Application shell and shared interface:** header, navigation, workspace switcher, search, notifications, reusable controls, overlays and responsive shell.
+2. **Phase 2 — Application shell and shared interface:** header, navigation, workspace switcher, search, notifications, reusable controls, overlays and responsive shell. [Phase 2 implementation record](docs/PHASE-2-SHELL-REFINEMENT.md)
 3. **Phase 3 — Executive dashboards, Leak Radar and Intelligence:** flagship dashboards, evidence-led intelligence, valid chart switching, confidence and data freshness.
 4. **Phase 4 — Core CRM screens and workflows:** customers, contacts, leads, opportunities, pipeline, finance, tasks, automation, settings and integrations.
 5. **Phase 5 — Premium polish, responsive refinement and release verification:** motion, accessibility, responsive/browser checks, performance, product-claim review and Founder acceptance.
 
-See the [Five-Phase Transformation Plan](docs/FIVE-PHASE-TRANSFORMATION.md) for scope and phase gates. Phase 1 is implemented on a dedicated branch but is not yet browser-verified, merged or deployed. Later phases remain not started under this five-phase programme. Historical November phase records are retained and must be reconciled, not repeated blindly.
+See the [Five-Phase Transformation Plan](docs/FIVE-PHASE-TRANSFORMATION.md) for scope and phase gates. Phases 1 and 2 have implementation-complete status on the transformation branch. Per Founder direction, consolidated browser, screenshot, accessibility and regression verification will take place after all five phases are implemented. Neither phase is merged or deployed. Historical November phase records are retained and must be reconciled, not repeated blindly.
 
 ## Documentation
 
 - [Five-Phase Reference Transformation](docs/FIVE-PHASE-TRANSFORMATION.md)
 - [Phase 1 — Design Foundation and Acceptance](docs/PHASE-1-FOUNDATION.md)
+- [Phase 2 — Application Shell and Shared Interface](docs/PHASE-2-SHELL-REFINEMENT.md)
 - [RevenueFlow Visual Design System](docs/VISUAL-DESIGN-SYSTEM.md)
 - [Phase 2 — Core Interface & Component Transformation](docs/PHASE-2-CORE-INTERFACE.md)
 - [Phase 3 — Specialist Product Experiences](docs/PHASE-3-SPECIALIST-EXPERIENCES.md)
