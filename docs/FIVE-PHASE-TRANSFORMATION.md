@@ -57,7 +57,7 @@
 - Dark-default command-centre treatments that respect explicit Light preference.
 - Responsive, accessible empty and degraded states; no fabricated live data.
 
-**Status:** Not started under this five-phase programme. Existing specialist screens and their interactions must be audited before changes.
+**Status:** Implementation complete on the transformation branch. Consolidated verification is deferred until all five phases are implemented, per Founder direction. See PHASE-3-DASHBOARDS-LEAK-RADAR-INTELLIGENCE.md.
 
 ## Phase 4 — Core CRM screens and workflows
 
