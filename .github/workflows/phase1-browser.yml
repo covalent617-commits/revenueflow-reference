@@ -2,6 +2,8 @@ name: RevenueFlow five-phase consolidated browser acceptance
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
