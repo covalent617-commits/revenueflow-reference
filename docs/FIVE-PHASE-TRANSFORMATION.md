@@ -30,7 +30,7 @@
 - Define reusable component foundations and interaction-state expectations.
 - Measure actual colour pairings and track accessibility gaps.
 
-**Status:** Implemented on branch; browser acceptance and Founder sign-off pending. See PHASE-1-FOUNDATION.md.
+**Status:** Implementation complete on branch. Consolidated verification is deferred until all five phases are implemented, per Founder direction. See PHASE-1-FOUNDATION.md.
 
 ## Phase 2 — Application shell and shared interface
 
@@ -43,7 +43,7 @@
 - Desktop, tablet and mobile shell behaviour.
 - Keyboard, focus, empty, loading, error and permission/degraded states.
 
-**Status:** Not started under this five-phase programme. Historical Phase 2 work is retained as a reference and must be reconciled rather than blindly repeated.
+**Status:** Implementation complete on the transformation branch. The existing November shared-shell work was reconciled and extended to the current design system; consolidated verification is deferred until all five phases are implemented. See PHASE-2-SHELL-REFINEMENT.md.
 
 ## Phase 3 — Executive dashboards, Leak Radar and Intelligence
 
