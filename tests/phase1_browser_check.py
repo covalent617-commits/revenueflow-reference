@@ -195,6 +195,12 @@ def main() -> None:
             page.locator("#rfP4Search").fill("Westlake")
             assert page.locator("#leadTable tbody tr:visible").count() >= 1
 
+            mobile.goto(f"{base_url}/#customers", wait_until="domcontentloaded")
+            mobile.wait_for_selector("[data-p4-workbench]", timeout=15000)
+            assert mobile.locator(".rf-p4-lifecycle a").count() == 7
+            p4_mobile_overflow = mobile.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+            assert not p4_mobile_overflow, "Phase 4 workbench has horizontal overflow at 390px"
+
             assert not errors, "Browser page errors: " + json.dumps(errors)
             browser.close()
     finally:
@@ -204,7 +210,7 @@ def main() -> None:
     print("PASS: Light, Dark and System theme preference, persistence and system-change behaviour")
     print("PASS: Phase 2 shell landmarks, active navigation, collapse persistence, profile/notification overlays and mobile drawer")
     print("PASS: Phase 3 Executive Command, Leak Radar domain tabs and Intelligence signal/reasoning surfaces")
-    print("PASS: Phase 4 lifecycle navigation, visible-record search, status filtering, clear-filter and CRM workspace coverage")
+    print("PASS: Phase 4 lifecycle navigation, visible-record search, status filtering, clear-filter, CRM workspace coverage and mobile overflow check")
     print("PASS: Dashboard render and 390px mobile horizontal-overflow check")
     print("Screenshots written to artifacts/five-phase-consolidated/")
 
