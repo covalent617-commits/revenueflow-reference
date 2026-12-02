@@ -11,7 +11,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACTS = ROOT / "artifacts" / "phase1"
+ARTIFACTS = ROOT / "artifacts" / "five-phase-consolidated"
 ARTIFACTS.mkdir(parents=True, exist_ok=True)
 
 
@@ -110,7 +110,7 @@ def main() -> None:
 
             page.wait_for_timeout(500)
             assert page.locator("#content").inner_text().strip(), "Dashboard content did not render"
-            page.screenshot(path=str(ARTIFACTS / "phase1-light-desktop.png"), full_page=True)
+            page.screenshot(path=str(ARTIFACTS / "light-desktop.png"), full_page=True)
 
             page.evaluate("""() => {
               const p = JSON.parse(localStorage.getItem('revenueflow-appearance') || '{}');
@@ -120,7 +120,7 @@ def main() -> None:
               document.documentElement.dataset.theme = 'dark';
             }""")
             page.wait_for_timeout(250)
-            page.screenshot(path=str(ARTIFACTS / "phase1-dark-desktop.png"), full_page=True)
+            page.screenshot(path=str(ARTIFACTS / "dark-desktop.png"), full_page=True)
 
             mobile = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=1)
             mobile.on("pageerror", lambda error: errors.append(str(error)))
@@ -134,7 +134,7 @@ def main() -> None:
             assert not mobile.locator(".sidebar").evaluate("(el) => el.classList.contains('mobile-open')")
 
             mobile.wait_for_timeout(500)
-            mobile.screenshot(path=str(ARTIFACTS / "phase1-light-mobile.png"), full_page=True)
+            mobile.screenshot(path=str(ARTIFACTS / "light-mobile.png"), full_page=True)
             overflow = mobile.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
             assert not overflow, "Dashboard has horizontal page overflow at 390px"
 
@@ -146,7 +146,7 @@ def main() -> None:
               document.documentElement.dataset.theme = 'dark';
             }""")
             mobile.wait_for_timeout(250)
-            mobile.screenshot(path=str(ARTIFACTS / "phase1-dark-mobile.png"), full_page=True)
+            mobile.screenshot(path=str(ARTIFACTS / "dark-mobile.png"), full_page=True)
 
             assert not errors, "Browser page errors: " + json.dumps(errors)
             browser.close()
@@ -157,7 +157,7 @@ def main() -> None:
     print("PASS: Light, Dark and System theme preference, persistence and system-change behaviour")
     print("PASS: Phase 2 shell landmarks, active navigation, collapse persistence, profile/notification overlays and mobile drawer")
     print("PASS: Dashboard render and 390px mobile horizontal-overflow check")
-    print("Screenshots written to artifacts/phase1/")
+    print("Screenshots written to artifacts/five-phase-consolidated/")
 
 
 if __name__ == "__main__":
