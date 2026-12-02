@@ -45,9 +45,9 @@ Competitor Intelligence and Lead Intelligence are specialised Sales Intelligence
 
 ## Visual identity and chart language
 
-**Approved visual direction (28 November 2026): white-first, colour-rich, navy-anchored.** White and near-white are the default workspace canvas and surfaces; deep navy is the supporting brand anchor rather than the dominant application background. Charcoal and neutrals establish hierarchy, while a disciplined accent palette communicates action, status, intelligence and chart series. Dark appearance remains an optional requirement and must be implemented as a complete, tested theme before a toggle is exposed.
+**Current approved visual direction (2 December 2026): Ink Navy / Revenue Blue / Signal Cyan.** Brand Ink Navy (#0B1220) anchors identity, Revenue Blue (#1F4FE0 Light / #6C8CFF Dark) communicates actions and selection, and Signal Cyan (#19C3E6) is reserved for RevenueFlow Intelligence. Light is the general default; Dark and System are supported preferences. Status and chart-series colours remain separate semantic systems.
 
-The canonical colour, typography, spacing, surface, shape, elevation, motion, accessibility and dark-appearance rules are documented in the [RevenueFlow Visual Design System](docs/VISUAL-DESIGN-SYSTEM.md). The Phase 1 token foundation is established in `index.html`. The Phase 2 shared-interface transformation is documented in [Phase 2 — Core Interface & Component Transformation](docs/PHASE-2-CORE-INTERFACE.md); specialist product experiences follow in Phase 3.
+The governing palette, typography, spacing, surfaces, themes, chart semantics, accessibility and component-state rules are documented in the [RevenueFlow Visual Design System](docs/VISUAL-DESIGN-SYSTEM.md). Phase 1 implementation and its acceptance evidence are tracked in [Phase 1 — Design Foundation](docs/PHASE-1-FOUNDATION.md).
 
 Leak Radar restores its circular risk-distribution visual. It represents active case counts by severity (critical, high and medium), not a composite score. The three primary tabs remain exactly Sales Intelligence, Customer Intelligence and Process Intelligence.
 
@@ -83,22 +83,23 @@ All business data is illustrative. Local demo changes are held in the browser se
 
 The reference distinguishes the complete product vision from production implementation. Backend enforcement, tenant isolation, provider integrations, auditability, data retention, document security, legal validation and operational reliability remain implementation requirements.
 
-## Six-phase visual transformation
+## Five-phase reference transformation
 
-The public reference presents the six phases as one continuous design and verification programme. These are transformation stages, not six separate products or websites.
+The Founder-approved five-phase programme dated 2 December 2026 governs the next reference-site transformation. It replaces the earlier six-stage summary while retaining the older phase records as historical evidence. This is one continuous programme, not five separate websites.
 
-1. **Phase 1 — Design foundation:** approved white-first, colour-rich, navy-anchored design system, semantic tokens, typography, spacing, accessibility and motion rules. [Design system](docs/VISUAL-DESIGN-SYSTEM.md)
-2. **Phase 2 — Shared interface:** application shell, navigation, reusable controls, cards, tables, overlays and responsive foundations. [Phase 2 record](docs/PHASE-2-CORE-INTERFACE.md)
-3. **Phase 3 — Specialist experiences:** Dashboard, Leak Radar, Migration Centre, Integrations, Finance, Analytics, Intelligence and other product workspaces. [Phase 3 record](docs/PHASE-3-SPECIALIST-EXPERIENCES.md)
-4. **Phase 4 — Motion and interaction:** dual-motion compass loader, persistent Intelligence brain control, reduced-motion behaviour and purposeful interaction feedback. [Phase 4 record](docs/PHASE-4-MOTION-INTERACTION.md)
-5. **Phase 5 — Global refinement:** cross-workspace route, responsive, keyboard, runtime and screenshot quality gates. [Phase 5 record](docs/PHASE-5-GLOBAL-QA.md)
-6. **Phase 6 — Finish, performance and independent verification:** final accessibility, contrast, performance, responsive, browser and publication acceptance. [Phase 6 acceptance record](docs/PHASE-6-FINAL-ACCEPTANCE.md)
+1. **Phase 1 — Design foundation and visual language:** current Ink Navy / Revenue Blue / Signal Cyan tokens, Light/Dark/System preference, typography, spacing, semantic status/chart palettes and accessibility foundations. [Phase 1 implementation and acceptance](docs/PHASE-1-FOUNDATION.md)
+2. **Phase 2 — Application shell and shared interface:** header, navigation, workspace switcher, search, notifications, reusable controls, overlays and responsive shell.
+3. **Phase 3 — Executive dashboards, Leak Radar and Intelligence:** flagship dashboards, evidence-led intelligence, valid chart switching, confidence and data freshness.
+4. **Phase 4 — Core CRM screens and workflows:** customers, contacts, leads, opportunities, pipeline, finance, tasks, automation, settings and integrations.
+5. **Phase 5 — Premium polish, responsive refinement and release verification:** motion, accessibility, responsive/browser checks, performance, product-claim review and Founder acceptance.
 
-Phase 6 remains open until its evidence is recorded and the exact accepted main commit is confirmed deployed. A green deployment alone does not prove accessibility or product readiness.
+See the [Five-Phase Transformation Plan](docs/FIVE-PHASE-TRANSFORMATION.md) for scope and phase gates. Phase 1 is implemented on a dedicated branch but is not yet browser-verified, merged or deployed. Later phases remain not started under this five-phase programme. Historical November phase records are retained and must be reconciled, not repeated blindly.
 
 ## Documentation
 
-- [Phase 1 — Visual Design System](docs/VISUAL-DESIGN-SYSTEM.md)
+- [Five-Phase Reference Transformation](docs/FIVE-PHASE-TRANSFORMATION.md)
+- [Phase 1 — Design Foundation and Acceptance](docs/PHASE-1-FOUNDATION.md)
+- [RevenueFlow Visual Design System](docs/VISUAL-DESIGN-SYSTEM.md)
 - [Phase 2 — Core Interface & Component Transformation](docs/PHASE-2-CORE-INTERFACE.md)
 - [Phase 3 — Specialist Product Experiences](docs/PHASE-3-SPECIALIST-EXPERIENCES.md)
 - [Phase 4 — Motion and Interaction Experience](docs/PHASE-4-MOTION-INTERACTION.md)
